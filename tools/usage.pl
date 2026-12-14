@@ -23,6 +23,7 @@
 Usage:
 
     swipl tools/usage.pl [--max=N] [--lines=N] [--defs] Name/Arity
+    swipl tools/usage.pl [--max=N] [--lines=N] [--defs] Name//Arity
 
 Candidate files are found with grep in the corpus (see corpus.sh).
 Each candidate is read with prolog_read_source_term/4, which handles
@@ -52,14 +53,18 @@ opt_help(max,    "Number of sample clauses to show (default 20)").
 opt_help(lines,  "Show at most this many lines of a clause (default 12)").
 opt_help(defs,   "Also count clauses that define Name/Arity").
 opt_help(corpus, "File listing the corpus (default from corpus.sh)").
-opt_help(help(usage), " [option ...] Name/Arity").
+opt_help(help(usage), " [option ...] Name/Arity or Name//Arity").
+
+pi_name_arity(Name/Arity, Name, Arity).
+pi_name_arity(Name//Arity, Name, dcg(Arity)).
 
 %!  usage(+PI, -Uses, +Options) is det.
 %
 %   Uses is a list of use(File, Line, ClauseText), one for each
 %   clause that uses PI.
 
-usage(Name/Arity, Uses, Options) :-
+usage(PI, Uses, Options) :-
+    pi_name_arity(PI, Name, Arity),
     corpus_file(Corpus, Options),
     candidates(Corpus, Name, Files),
     option(defs(Defs), Options, false),
@@ -149,16 +154,49 @@ uses(Term, Name, Arity, Defs) :-
     (   Defs == false,
         defines(Term, Name, Arity)
     ->  fail
-    ;   sub_term(Sub, Term),
-        compound(Sub),
-        compound_name_arity(Sub, Name, Arity)
+    ;   use(Term, Name, Arity)
     ),
     !.
 
+%!  use(+Term, +Name, +Arity) is semidet.
+%
+%   Term uses Name/Arity.  For a non-terminal, Arity is dcg(N): it is
+%   used with N arguments in a DCG body or as first argument of
+%   phrase/2,3, and with N+2 arguments elsewhere.
+
+use(Term, Name, dcg(N)) :-
+    !,
+    (   dcg_context(Term, Body),
+        sub_term(Sub, Body),
+        compound(Sub),
+        compound_name_arity(Sub, Name, N)
+    ->  true
+    ;   N2 is N+2,
+        use(Term, Name, N2)
+    ).
+use(Term, Name, Arity) :-
+    sub_term(Sub, Term),
+    compound(Sub),
+    compound_name_arity(Sub, Name, Arity),
+    !.
+
+dcg_context((_ --> Body), Body).
+dcg_context(Term, Body) :-
+    sub_term(Sub, Term),
+    compound(Sub),
+    (   Sub = phrase(Body, _)
+    ;   Sub = phrase(Body, _, _)
+    ;   Sub = phrase_from_file(Body, _)
+    ;   Sub = phrase_from_file(Body, _, _)
+    ).
+
 defines((Head :- _), Name, Arity) :- !, head(Head, Name, Arity).
-defines((Head --> _), Name, Arity) :- !, Arity2 is Arity-2,
-    head(Head, Name, Arity2).
-defines(Head, Name, Arity) :- head(Head, Name, Arity).
+defines((Head --> _), Name, Arity) :- !,
+    (   Arity = dcg(N) -> true ; N is Arity-2 ),
+    head(Head, Name, N).
+defines(Head, Name, Arity) :-
+    (   Arity = dcg(N) -> A is N+2 ; A = Arity ),
+    head(Head, Name, A).
 
 head(_:Head, Name, Arity) :- !, head(Head, Name, Arity).
 head(Head, Name, Arity) :- compound(Head), compound_name_arity(Head, Name, Arity).

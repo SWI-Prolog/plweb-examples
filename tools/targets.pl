@@ -28,7 +28,7 @@ Target is a library (`library(lists)`, `library(http/json)`), a Prolog
 file or a directory, which is searched recursively for module files.
 For each predicate exported by these modules it prints a line
 
-    Name/Arity  Library  Files  Examples
+    Name/Arity (or Name//Arity)  Library  Files  Examples
 
   - Files is the number of corpus files (see corpus.sh) that contain
     `Name(`.  It ignores the arity and counts the defining file and
@@ -73,14 +73,14 @@ targets(Specs, Targets, Options) :-
     findall(PI-Lib, (member(F, Files), module_export(F, PI, Lib)), Pairs0),
     sort(Pairs0, Pairs),
     pairs_keys(Pairs, PIs),
-    findall(Name, member(Name/_, PIs), Names0),
+    findall(Name, (member(PI, PIs), pi_name(PI, Name)), Names0),
     sort(Names0, Names),
     corpus_counts(Names, Counts, Options),
     example_texts(Texts),
     option(min(Min), Options, 0),
     findall(N-t(PI, Lib, N, E),
             ( member(PI-Lib, Pairs),
-              PI = Name/_,
+              pi_name(PI, Name),
               (   memberchk(Name-N, Counts) -> true ; N = 0 ),
               N >= Min,
               example_count(PI, Texts, E),
@@ -89,6 +89,9 @@ targets(Specs, Targets, Options) :-
             Scored),
     sort(1, @>=, Scored, Sorted),
     pairs_values(Sorted, Targets).
+
+pi_name(Name/_, Name).
+pi_name(Name//_, Name).
 
 spec_term(Spec, Term) :-
     catch(term_string(Term, Spec), _, fail),
@@ -114,8 +117,7 @@ spec_files(File, [File|Tail], Tail).
 %!  module_export(+File, -PI, -Library) is nondet.
 %
 %   PI is exported from the module File.  The module header is the
-%   first term of the file.  DCG exports (Name//Arity) are returned as
-%   Name/Arity+2.
+%   first term of the file.  PI is Name/Arity or Name//Arity.
 
 module_export(File, PI, Lib) :-
     catch(setup_call_cleanup(
@@ -129,13 +131,19 @@ module_export(File, PI, Lib) :-
     export_pi(Export, PI).
 
 export_pi(Name/Arity, Name/Arity) :- atom(Name), integer(Arity).
-export_pi(Name//DA, Name/Arity) :- atom(Name), integer(DA), Arity is DA+2.
+export_pi(Name//Arity, Name//Arity) :- atom(Name), integer(Arity).
 
 library_spec(File, Lib) :-
     file_name_extension(Base, _, File),
     (   file_name_on_path(Base, Lib0),
         Lib0 = library(_)
     ->  Lib = Lib0
+    ;   atomic_list_concat(Parts, /, Base),
+        append(_, [library|Rest], Parts),
+        Rest \== []
+    ->  atomic_list_concat(Rest, /, Path),
+        term_to_atom(Spec, Path),
+        Lib = library(Spec)
     ;   Lib = Base
     ).
 
@@ -219,6 +227,9 @@ example_texts(Texts) :-
             ),
             Texts).
 
+example_count(Name//Arity, Texts, Count) :-
+    !,
+    example_count(Name/Arity, Texts, Count).
 example_count(Name/Arity, Texts, Count) :-
     atom_concat(Name, Arity, NameArity),
     format(string(Call), "~w(", [Name]),
