@@ -68,6 +68,28 @@ use more advanced ordering.
     website shows examples in a narrow column.  The checker reports
     longer lines.  Answers are not checked, as the toplevel decides
     their layout.
+  - Do not use findall/3 over member/2 to transform or filter a list.
+    It copies the elements, which is slow and loses variable bindings
+    and constraints.  Use maplist/2.., include/3, exclude/3 or
+    foldl/4.  If the data is a collection, write it as facts; then
+    findall/3 is fine.
+  - To test membership of a fixed set, define facts (`level(warning).`,
+    `level(error).`) rather than `memberchk(X, [warning, error])`.  This
+    is faster and names the set.
+  - When using lambdas, import library(apply) and library(yall)
+    explicitly.  The lambda is then compiled; otherwise it is copied
+    and interpreted on every call, which is several times slower.
+    Declare variables of the clause that are used in the lambda body
+    as free: `{Min}/[X]>>(X >= Min)`.
+  - Clear tables with abolish_table_subgoals/1.  abolish_all_tables/0
+    is only acceptable in small, isolated programs.
+  - For lists of numbers use the arithmetic predicates, e.g.,
+    max_list/2 and sum_list/2, rather than predicates based on the
+    standard order of terms such as max_member/2.  SWI-Prolog orders
+    mixed integers and floats differently than ISO.
+  - In the text, write operator predicates in backquotes, e.g.
+    `` `@=</2` ``, to get a link.  Links to other pages must be absolute
+    URLs.
 
 ## Checking examples
 
