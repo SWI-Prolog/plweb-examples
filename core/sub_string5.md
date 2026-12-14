@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Parsing lines with sub_string/5
 
 Because the arguments of sub_string/5 may be unbound, one predicate
