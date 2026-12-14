@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Extracting a single value from a file
 
 To find one item in a file you can describe the content before it as
