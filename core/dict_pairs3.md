@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Building a dict from collected key-value pairs
 
 A common use of dict_pairs/3 is to collect `Key-Value` pairs using

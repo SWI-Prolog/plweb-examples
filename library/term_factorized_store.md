@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Storing cyclic terms in the database
 
 Cyclic terms cannot be stored as a clause, nor in a trie.  Using

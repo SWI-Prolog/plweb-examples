@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Parsing a configuration file
 
 phrase_from_file/2 runs a DCG over the content of a file.  The usual

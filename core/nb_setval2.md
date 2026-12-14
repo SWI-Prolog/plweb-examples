@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Values that survive backtracking
 
 A value stored with nb_setval/2 is kept when Prolog backtracks.  A

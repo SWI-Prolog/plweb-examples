@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Transitive closure over a cyclic relation
 
 The most common use of tabling is computing the transitive closure of a

@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Incremental tabling: keeping tables up to date
 
 A table is a cache.  If a tabled predicate depends on dynamic facts,

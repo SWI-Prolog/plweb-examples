@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Building request URLs from a base URL
 
 Web service clients often keep one base URL and add an endpoint and

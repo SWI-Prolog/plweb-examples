@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Taking items from a set exactly once
 
 ord_selectchk/3 removes an element from an ordered set and fails if the

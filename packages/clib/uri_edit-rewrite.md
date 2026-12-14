@@ -1,3 +1,4 @@
+<!-- unapproved -->
 # Rewriting parts of a URL
 
 Use uri_edit/3 to change some components of a URL and keep the
