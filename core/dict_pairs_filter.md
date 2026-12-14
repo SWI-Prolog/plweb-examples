@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Filtering a dict using dict_pairs/3
 
 To select entries of a dict, translate it to pairs, filter the list
