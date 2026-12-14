@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: again, abolish_all_tables/0 is a but crude.  It is ok in small isolated test, but not in large applications -->
 # Incremental tabling: keeping tables up to date
 
 A table is a cache.  If a tabled predicate depends on dynamic facts,
