@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Finding the element with the highest score
 
 max_member/2 uses the standard order of terms.  As `Key-Value` pairs are
