@@ -49,6 +49,64 @@ use more advanced ordering.
   - Keep examples short
   - Do not try to document the predicate as the documentation is already
     present.
+  - Show answers exactly as the toplevel prints them with the default
+    settings, including `true.`, `false.` and the `;` between
+    alternatives.  The checker (below) verifies this.
+  - Avoid answers that depend on the environment: absolute paths, time,
+    thread ids, platform.  If that is impossible, end the query with
+    `% unchecked`.
+
+## Checking examples
+
+`tools/check_examples.pl` runs each example file as one session of a
+fresh toplevel (`swipl -f none`) on a pseudo terminal, so the answers
+are exactly what a user sees.  It requires xpce; without a display, set
+`SDL_VIDEODRIVER=dummy`.
+
+    swipl tools/check_examples.pl [--verbose] file.md ...
+
+The rules:
+
+  - A code block with no language or with `prolog` that holds a line
+    starting with `?-` is a query block.  Any other such block is a
+    program block.  All program blocks of a file are loaded, in order,
+    before the first query.  Loading must not print messages.  If an
+    example needs two different programs, use two files.
+  - A query starts at `?-` and ends at the first line ending in `.`.
+    The lines that follow, up to the next query, are the expected
+    answer, including output printed by the query.  White space is
+    normalised and the context lines of errors (`ERROR: In:`,
+    `ERROR:   [10] ...`) are ignored.
+  - A ```` ```text ```` block is shown, but not run.  If the last line
+    before it ends in a colon and names a file in backquotes, e.g.
+    ``Given `app.conf`:``, the block is written to that file before
+    the session starts, so queries can read it.
+  - A query whose last line ends in `% unchecked` is run, but its
+    answer is not compared.
+
+## Tools for writing examples
+
+The other tools help to write examples from real code.  They use a
+list of Prolog files, the *corpus*, which `tools/corpus.sh` builds from
+the directories on your machine that hold Prolog code.
+
+  - `tools/corpus.sh [dir ...]` builds the corpus list.
+  - `swipl tools/targets.pl [--missing] Target ...` lists the predicates
+    exported by a library (`library(lists)`), file or directory, ranked
+    by how many corpus files use them, with the number of examples that
+    exist.
+  - `swipl tools/usage.pl Name/Arity` shows real uses of a predicate in
+    the corpus.
+  - `swipl tools/overlap.pl file.md ...` reports code lines of an example
+    that occur literally in the corpus.  Examples must show a pattern
+    in newly written code, not copy existing code.
+
+## License
+
+The examples and tools are available under the [BSD Zero Clause
+License](LICENSE) (0BSD): you may copy them into your own code without
+any obligation, not even attribution.  By contributing an example you
+agree that it is distributed under this license.
 
 ## Future
 

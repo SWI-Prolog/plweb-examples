@@ -1,0 +1,243 @@
+/*  Part of SWI-Prolog examples
+
+    Copyright (C): 2026, SWI-Prolog Solutions b.v.
+    SPDX-License-Identifier: 0BSD
+*/
+
+:- module(usage,
+          [ usage/3                     % +PI, -Uses, +Options
+          ]).
+:- use_module(library(main)).
+:- use_module(library(prolog_source)).
+:- use_module(library(process)).
+:- use_module(library(readutil)).
+:- use_module(library(apply)).
+:- use_module(library(lists)).
+:- use_module(library(option)).
+:- use_module(library(pairs)).
+:- use_module(library(yall)).
+:- use_module(library(aggregate)).
+
+/** <module> Find real uses of a predicate in the corpus
+
+Usage:
+
+    swipl tools/usage.pl [--max=N] [--lines=N] [--defs] Name/Arity
+
+Candidate files are found with grep in the corpus (see corpus.sh).
+Each candidate is read with prolog_read_source_term/4, which handles
+the operators and module of the file.  A *use* is a compound term
+Name(A1, ..., An) anywhere in a clause, except the clause head.
+Meta-calls (maplist(Name, ...)) are not found.
+
+The output reports the number of files and uses, then a sample of the
+clauses holding a use: at most two per file, spread over as many
+projects as possible.
+*/
+
+:- initialization(main, main).
+
+main(Argv) :-
+    argv_options(Argv, [Spec], Options),
+    term_string(PI, Spec),
+    usage(PI, Uses, Options),
+    report(PI, Uses, Options).
+
+opt_type(max,    max,    nonneg).
+opt_type(lines,  lines,  nonneg).
+opt_type(defs,   defs,   boolean).
+opt_type(corpus, corpus, file).
+
+opt_help(max,    "Number of sample clauses to show (default 20)").
+opt_help(lines,  "Show at most this many lines of a clause (default 12)").
+opt_help(defs,   "Also count clauses that define Name/Arity").
+opt_help(corpus, "File listing the corpus (default from corpus.sh)").
+opt_help(help(usage), " [option ...] Name/Arity").
+
+%!  usage(+PI, -Uses, +Options) is det.
+%
+%   Uses is a list of use(File, Line, ClauseText), one for each
+%   clause that uses PI.
+
+usage(Name/Arity, Uses, Options) :-
+    corpus_file(Corpus, Options),
+    candidates(Corpus, Name, Files),
+    option(defs(Defs), Options, false),
+    setup_call_cleanup(
+        asserta(quiet, Ref),
+        findall(Use,
+                ( member(File, Files),
+                  catch(file_use(File, Name, Arity, Defs, Use), _, fail)
+                ),
+                Uses),
+        erase(Ref)).
+
+corpus_file(Corpus, Options) :-
+    option(corpus(Corpus), Options),
+    !.
+corpus_file(Corpus, _) :-
+    getenv('EXAMPLES_CORPUS', Corpus),
+    !.
+corpus_file(Corpus, _) :-
+    expand_file_name('~/.cache/swipl-examples/corpus.txt', [Corpus]),
+    (   exists_file(Corpus)
+    ->  true
+    ;   format(user_error, "No corpus: run tools/corpus.sh~n", []),
+        halt(1)
+    ).
+
+%!  candidates(+Corpus, +Name, -Files) is det.
+%
+%   Files that contain Name followed by `(`, using grep.
+
+candidates(Corpus, Name, Files) :-
+    format(string(Regex), "(^|[^A-Za-z0-9_])~w\\(", [Name]),
+    setup_call_cleanup(
+        process_create(path(sh),
+                       [ '-c', 'tr "\\n" "\\0" < "$1" | xargs -0 grep -l -E -- "$2" || true',
+                         sh, Corpus, Regex ],
+                       [ stdout(pipe(Out)), stderr(null) ]),
+        read_lines(Out, Files),
+        close(Out)).
+
+read_lines(In, Lines) :-
+    read_line_to_string(In, Line),
+    (   Line == end_of_file
+    ->  Lines = []
+    ;   Lines = [Line|Rest],
+        read_lines(In, Rest)
+    ).
+
+:- dynamic quiet/0.
+:- multifile user:message_hook/3.
+
+% Reading arbitrary code prints many warnings (singletons, autoloading,
+% encoding).  They are irrelevant here.
+user:message_hook(_, Kind, _) :-
+    usage:quiet,
+    Kind \== informational.
+
+%!  file_use(+File, +Name, +Arity, +Defs, -Use) is nondet.
+
+file_use(File, Name, Arity, Defs, use(File, Line, Text)) :-
+    read_file_to_string(File, Content, []),
+    setup_call_cleanup(
+        prolog_open_source(File, In),
+        clause_use(In, Name, Arity, Defs, From, To),
+        prolog_close_source(In)),
+    Len is To-From,
+    sub_string(Content, From, Len, _, Text),
+    sub_string(Content, 0, From, _, Before),
+    split_string(Before, "\n", "", BeforeLines),
+    length(BeforeLines, Line).
+
+clause_use(In, Name, Arity, Defs, From, To) :-
+    repeat,
+      catch(prolog_read_source_term(In, Term, _Expanded,
+                                     [ subterm_positions(Pos),
+                                       syntax_errors(quiet)
+                                     ]),
+            _, fail),
+      (   Term == end_of_file
+      ->  !, fail
+      ;   nonvar(Pos),
+          arg(1, Pos, From), arg(2, Pos, To),
+          uses(Term, Name, Arity, Defs)
+      ).
+
+uses(Term, Name, Arity, Defs) :-
+    (   Defs == false,
+        defines(Term, Name, Arity)
+    ->  fail
+    ;   sub_term(Sub, Term),
+        compound(Sub),
+        compound_name_arity(Sub, Name, Arity)
+    ),
+    !.
+
+defines((Head :- _), Name, Arity) :- !, head(Head, Name, Arity).
+defines((Head --> _), Name, Arity) :- !, Arity2 is Arity-2,
+    head(Head, Name, Arity2).
+defines(Head, Name, Arity) :- head(Head, Name, Arity).
+
+head(_:Head, Name, Arity) :- !, head(Head, Name, Arity).
+head(Head, Name, Arity) :- compound(Head), compound_name_arity(Head, Name, Arity).
+
+
+                 /*******************************
+                 *            REPORT            *
+                 *******************************/
+
+report(PI, Uses, Options) :-
+    option(max(Max), Options, 20),
+    option(lines(MaxLines), Options, 12),
+    length(Uses, NUses),
+    findall(F, member(use(F,_,_), Uses), Fs0),
+    sort(Fs0, Fs),
+    length(Fs, NFiles),
+    format("~q: used in ~D clauses in ~D files~n~n", [PI, NUses, NFiles]),
+    sample(Uses, Max, Sample),
+    forall(member(use(File, Line, Text), Sample),
+           show_use(File, Line, Text, MaxLines)).
+
+%!  sample(+Uses, +Max, -Sample) is det.
+%
+%   Select at most Max uses: round robin over projects, at most two
+%   per file.  A project is approximated by the directory below the
+%   corpus root that holds the file.
+
+sample(Uses, Max, Sample) :-
+    map_list_to_pairs(project, Uses, Pairs0),
+    keysort(Pairs0, Pairs),
+    group_pairs_by_key(Pairs, Groups),
+    pairs_values(Groups, PerProject0),
+    maplist(two_per_file, PerProject0, PerProject),
+    round_robin(PerProject, All),
+    (   length(Sample, Max), append(Sample, _, All)
+    ->  true
+    ;   Sample = All
+    ).
+
+project(use(File, _, _), Project) :-
+    atomic_list_concat(Parts, /, File),
+    (   append(_, [Dir, Sub|_], Parts),
+        memberchk(Dir, [src, pack, 'GIT', prolog, site])
+    ->  Project = Dir/Sub
+    ;   file_directory_name(File, Project)
+    ).
+
+two_per_file(Uses, Selected) :-
+    two_per_file_(Uses, [], Selected).
+
+two_per_file_([], _, []).
+two_per_file_([U|Us], Seen, Sel) :-
+    U = use(F, _, _),
+    aggregate_all(count, member(F, Seen), N),
+    (   N < 2
+    ->  Sel = [U|Rest]
+    ;   Sel = Rest
+    ),
+    two_per_file_(Us, [F|Seen], Rest).
+
+round_robin([], []) :- !.
+round_robin(Lists, All) :-
+    exclude(==([]), Lists, NonEmpty),
+    (   NonEmpty == []
+    ->  All = []
+    ;   maplist([[H|T], H, T]>>true, NonEmpty, Heads, Tails),
+        append(Heads, Rest, All),
+        round_robin(Tails, Rest)
+    ).
+
+show_use(File, Line, Text, MaxLines) :-
+    format("% ~w:~d~n", [File, Line]),
+    split_string(Text, "\n", "", Lines),
+    length(Lines, N),
+    (   N > MaxLines
+    ->  length(Show, MaxLines), append(Show, _, Lines),
+        Omitted is N - MaxLines,
+        forall(member(L, Show), format("~s~n", [L])),
+        format("    % ... ~d more lines~n", [Omitted])
+    ;   forall(member(L, Lines), format("~s~n", [L]))
+    ),
+    nl.
