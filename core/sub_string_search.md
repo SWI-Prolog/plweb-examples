@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Finding all occurrences of a substring
 
 If `SubString` is given and `Before` is unbound, sub_string/5
