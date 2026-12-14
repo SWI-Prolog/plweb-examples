@@ -149,7 +149,7 @@ check_example(File, Result, Options) :-
             delete_directory_and_contents(Dir))
     ),
     append(Wide, Lines0, Lines),
-    (   memberchk(L, Lines), failure(L)
+    (   member(L, Lines), failure(L)
     ->  Result = fail(Lines)
     ;   Result = pass(Lines)
     ).
