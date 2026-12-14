@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Using partition/4 with a lambda expression
 
 Using library(yall), the test can be written in place.  Import
