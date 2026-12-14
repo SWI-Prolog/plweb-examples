@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: explicitly import library(yall), as not doing so leads to very slow code.  We must also explicitly import library(apply) as otherwise we still get slow code -->
 # Using partition/4 with a lambda expression
 
 Using library(yall), the test can be written in place.  Variables that
