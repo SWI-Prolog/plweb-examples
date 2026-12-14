@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Splitting an option list with partition/4
 
 A common use of partition/4 is to split an option list into the options
