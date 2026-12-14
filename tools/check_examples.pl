@@ -191,7 +191,8 @@ write_session_file(Dir, File, Content) :-
 start_toplevel(Dir, Args, P) :-
     current_prolog_flag(executable, Exe),
     Term =.. [ process, Exe, '--no-pce', '-f', none, '-q',
-               '-g', 'set_prolog_flag(color_term,false)'
+               '-g', 'set_prolog_flag(color_term,false)',
+               '-g', 'set_prolog_flag(verbose,normal)'
              | Args
              ],
     new(P, Term),
