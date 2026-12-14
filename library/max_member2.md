@@ -1,4 +1,6 @@
 <!-- unapproved -->
+<!-- review: use max_list/2 for lists holding numbers as SWI-Prolog defines standard order of mixed type numbers differently than ISO. -->
+<!-- review: refer to `@=</2` to get a predicate link -->
 # Finding the element with the highest score
 
 max_member/2 uses the standard order of terms.  As `Key-Value` pairs are
