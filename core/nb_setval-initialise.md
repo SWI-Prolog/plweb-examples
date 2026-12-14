@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Initialising a global variable
 
 Global variables belong to a thread.  A directive such as the one
