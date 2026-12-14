@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Getting the last element of a list
 
 A typical use of last/2 is to pick the last part after splitting a
