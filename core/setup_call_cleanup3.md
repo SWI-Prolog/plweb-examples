@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: You don't have to get the PID and wait for it.  If you do not get the pid, reading will block until end-of-file -->
 # Reading the output of an external command
 
 Setup creates the process and the pipe.  Both must be released
