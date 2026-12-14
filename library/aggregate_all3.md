@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Reporting over a fact base with aggregate_all/3
 
 aggregate_all/3 is the usual way to compute a single number from all
