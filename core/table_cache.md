@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: abolish_all_tables is a bit too crude.  abolish_table_subgoals/1 might be more appropriate here. -->
 # Using tabling to cache a computed result
 
 Tabling is also a simple way to cache the result of an expensive
