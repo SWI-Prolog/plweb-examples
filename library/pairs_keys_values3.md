@@ -1,4 +1,6 @@
 <!-- unapproved -->
+<!-- review: Use `@>=/2` to have a link -->
+<!-- review: findall(..., member(...), ...) is pretty much always bad style.  It copies values, which makes it show and possibly misbehaving on variables and constraints.  Use maplist, include, etc. instead.  For this example you can put the data in a database.  That makes findall/3 ok -->
 # Sorting one list by the values of another
 
 pairs_keys_values/3 combines two lists of the same length into a list of
