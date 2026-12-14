@@ -84,6 +84,19 @@ The rules:
   - A query whose last line ends in `% unchecked` is run, but its
     answer is not compared.
 
+## Review
+
+Examples that are not written by hand, e.g., generated with the tools
+below or by a language model, start with the line
+
+    <!-- unapproved -->
+
+The website shows these examples marked as *not yet reviewed*, with a
+link to edit them on GitHub, and lists them at
+https://www.swi-prolog.org/examples/review.  To approve an example,
+check it and remove this line.  The site hides the line; GitHub does
+not show it either, as it is an HTML comment.
+
 ## Tools for writing examples
 
 The other tools help to write examples from real code.  They use a
