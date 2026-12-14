@@ -1,4 +1,6 @@
 <!-- unapproved -->
+<!-- review: Add a link to DCGs, which are a clear, more traditional replacement -->
+<!-- review: Also point at sub_atom/5, which is ISO -->
 # Parsing lines with sub_string/5
 
 Because the arguments of sub_string/5 may be unbound, one predicate
