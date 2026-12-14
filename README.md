@@ -55,6 +55,15 @@ use more advanced ordering.
   - Avoid answers that depend on the environment: absolute paths, time,
     thread ids, platform.  If that is impossible, end the query with
     `% unchecked`.
+  - Mark code that shows a mistake to avoid, a pitfall or surprising
+    behaviour with ```` ```wrong ````.  The website shows such blocks
+    with a red border.  They are checked like other blocks, so a
+    query in a `wrong` block must still show the real answer.  Keep the
+    right way in a separate, normal block.
+  - Keep lines of programs and queries at most 64 characters: the
+    website shows examples in a narrow column.  The checker reports
+    longer lines.  Answers are not checked, as the toplevel decides
+    their layout.
 
 ## Checking examples
 
@@ -77,6 +86,8 @@ The rules:
     answer, including output printed by the query.  White space is
     normalised and the context lines of errors (`ERROR: In:`,
     `ERROR:   [10] ...`) are ignored.
+  - A ```` ```wrong ```` block is treated as a normal block: its
+    program is loaded and its queries are checked.
   - A ```` ```text ```` block is shown, but not run.  If the last line
     before it ends in a colon and names a file in backquotes, e.g.
     ``Given `app.conf`:``, the block is written to that file before

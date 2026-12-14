@@ -71,7 +71,7 @@ body([Line|Rest0], Fence, [Line|Body], Rest) :-
     body(Rest0, Fence, Body, Rest).
 
 classify(block(Info, Before, Body), Items0, Items) :-
-    (   memberchk(Info, ["", "prolog"])
+    (   memberchk(Info, ["", "prolog", "wrong"])
     ->  (   member(L, Body), string_concat("?-", _, L)
         ->  parse_queries(Body, Queries),
             Items = [queries(Queries)|Items0]

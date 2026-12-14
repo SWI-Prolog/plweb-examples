@@ -117,6 +117,10 @@ report_line(timeout(Q))      => format("  TIMEOUT ?- ~s~n", [Q]).
 report_line(load(Text))      => format("  LOAD MESSAGES:~n~s~n", [Text]).
 report_line(no_queries)      => format("  no queries~n").
 report_line(error(Msg))      => format("  ERROR: ~w~n", [Msg]).
+report_line(width(Line))     =>
+    string_length(Line, Len),
+    max_code_width(Max),
+    format("  WIDTH ~d > ~d: ~s~n", [Len, Max, Line]).
 
 
 %!  check_example(+File) is semidet.
@@ -136,22 +140,123 @@ check_example(File, Result) :-
 check_example(File, Result, Options) :-
     read_file_to_string(File, Text, [encoding(utf8)]),
     parse_example(Text, Program, Queries, DataFiles),
+    long_lines(Text, Wide),
     (   Queries == []
-    ->  Result = pass([no_queries])
+    ->  Lines0 = [no_queries]
     ;   setup_call_cleanup(
             make_session_dir(Dir),
-            run_example(Dir, Program, Queries, DataFiles, Lines, Options),
-            delete_directory_and_contents(Dir)),
-        (   memberchk(L, Lines), failure(L)
-        ->  Result = fail(Lines)
-        ;   Result = pass(Lines)
-        )
+            run_example(Dir, Program, Queries, DataFiles, Lines0, Options),
+            delete_directory_and_contents(Dir))
+    ),
+    append(Wide, Lines0, Lines),
+    (   memberchk(L, Lines), failure(L)
+    ->  Result = fail(Lines)
+    ;   Result = pass(Lines)
     ).
+
+%!  long_lines(+Text, -Wide) is det.
+%
+%   Wide is a list width(Line) for each line of a program or query in
+%   the Markdown Text that is longer than max_code_width/1.  The website
+%   shows examples in a narrow column.  Answers and `text` blocks are
+%   not checked: the toplevel decides the layout of answers.
+
+max_code_width(64).
+
+long_lines(Text, Wide) :-
+    max_code_width(Max),
+    split_string(Text, "\n", "", Lines),
+    phrase(code_lines(Code), Lines),
+    findall(width(Line),
+            ( member(Line, Code),
+              string_length(Line, Len),
+              Len > Max
+            ),
+            Wide).
+
+%   code_lines(-Code)// processes the Markdown lines and collects the
+%   lines of program and query blocks, without the answers.
+
+code_lines(Code) -->
+    [Line],
+    { fence_open(Line, Info) },
+    !,
+    block(Block),
+    { (   Info == "text"
+      ->  Code0 = []
+      ;   member(L, Block), string_concat("?-", _, L)
+      ->  query_block_code(Block, Code0)
+      ;   Code0 = Block
+      ),
+      append(Code0, Code1, Code)
+    },
+    code_lines(Code1).
+code_lines(Code) -->
+    [_],
+    !,
+    code_lines(Code).
+code_lines([]) -->
+    [].
+
+block([]) -->
+    [Line],
+    { fence_close(Line) },
+    !.
+block([H|T]) -->
+    [H],
+    !,
+    block(T).
+block([]) -->
+    [].
+
+fence_open(Line, Info) :-
+    (   string_concat("```", Info0, Line)
+    ;   string_concat("~~~", Info0, Line)
+    ),
+    !,
+    split_string(Info0, "", " \t`~", [Info]).
+
+fence_close(Line) :-
+    split_string(Line, "", " \t", [L]),
+    (   L == "```"
+    ;   L == "~~~"
+    ),
+    !.
+
+%   In a block with queries, the code lines are the lines from ?- up to
+%   the line that ends the query.
+
+query_block_code([], []).
+query_block_code([H|T0], Code) :-
+    string_concat("?-", _, H),
+    !,
+    query_rest([H|T0], Code, Code1, T1),
+    query_block_code(T1, Code1).
+query_block_code([_|T], Code) :-
+    query_block_code(T, Code).
+
+query_rest([H|T], [H|Code], Code, T) :-
+    query_end(H),
+    !.
+query_rest([H|T0], [H|Code0], Code, T) :-
+    !,
+    query_rest(T0, Code0, Code, T).
+query_rest([], Code, Code, []).
+
+query_end(Line) :-
+    split_string(Line, "", " \t", [L0]),
+    (   sub_string(L0, B, _, _, "%")
+    ->  sub_string(L0, 0, B, _, L1),
+        split_string(L1, "", " \t", [L])
+    ;   L = L0
+    ),
+    string_concat(_, ".", L).
 
 failure(diff(_,_,_)).
 failure(timeout(_)).
 failure(load(_)).
 failure(error(_)).
+failure(width(_)).
 
 make_session_dir(Dir) :-
     tmp_file(example, Dir),
