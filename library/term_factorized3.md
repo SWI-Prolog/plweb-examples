@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Printing a term with repeated subterms compactly
 
 term_factorized/3 can be used to show a large term that contains
