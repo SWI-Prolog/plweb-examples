@@ -24,6 +24,17 @@ cache_value(Key, Value) -->
     remainder(_).
 ```
 
+Given `CMakeCache.txt`:
+
+```text
+# This is the CMakeCache file.
+//Choose the type of build
+CMAKE_BUILD_TYPE:STRING=Release
+//Install path prefix
+CMAKE_INSTALL_PREFIX:PATH=/usr/local
+SWIPL_PACKAGES_X:BOOL=ON
+```
+
 ```
 ?- cmake_cache_value('CMakeCache.txt', 'CMAKE_BUILD_TYPE', Type).
 Type = 'Release'.

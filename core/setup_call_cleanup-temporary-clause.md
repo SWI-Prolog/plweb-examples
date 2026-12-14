@@ -22,7 +22,12 @@ collect_messages(Goal, Messages) :-
     findall(M, retract(collected(M)), Messages).
 ```
 
-Given a file `bad.pl` holding `p(X) :- q.` and `q.`:
+Given `bad.pl`:
+
+```text
+p(X) :- q.
+q.
+```
 
 ```
 ?- collect_messages(load_files(bad, []), Msgs).

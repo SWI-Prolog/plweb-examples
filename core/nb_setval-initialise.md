@@ -7,21 +7,22 @@ does a saved state, because the directive is not run when the state
 starts.
 
 ```
-:- nb_setval(max_depth, 10).        % do not do this
+:- nb_setval(limit, 10).            % do not do this
 
-max_depth(D) :-
-    nb_getval(max_depth, D).
+limit(L) :-
+    nb_getval(limit, L).
 ```
 
 ```
-?- max_depth(D).
-D = 10.
-?- thread_create(max_depth(_), _Id), thread_join(_Id, Status).
-Status = exception(error(existence_error(variable, max_depth), context(system:nb_getval/2, _))).
+?- limit(L).
+L = 10.
+?- thread_create(limit(_), _Id), thread_join(_Id, Status).
+Status = exception(error(existence_error(variable, limit), context(system:nb_getval/2, _))).
 ```
 
 Instead, create the variable the first time it is used in each thread.
-Do this through the exception/3 hook:
+Do this through the exception/3 hook.  Here we use the variable
+`max_depth`:
 
 ```
 :- multifile user:exception/3.
