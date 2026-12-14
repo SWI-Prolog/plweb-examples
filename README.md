@@ -56,7 +56,9 @@ use more advanced ordering.
     thread ids, platform.  If that is impossible, end the query with
     `% unchecked`.
   - Anonymous dicts use the tag `#`: `#{a:1}` rather than `_{a:1}`, and
-    `dict_pairs(Dict, #, Pairs)` to create one.
+    `dict_pairs(Dict, #, Pairs)` to create one.  Put a space between a
+    symbol character and `#{`: `a: #{b:1}`, not `a:#{b:1}`, which
+    reads `:#` as a single atom and is a syntax error.
   - Mark code that shows a mistake to avoid, a pitfall or surprising
     behaviour with ```` ```wrong ````.  The website shows such blocks
     with a red border.  They are checked like other blocks, so a
