@@ -37,7 +37,8 @@ Indexes start at 1, so the last character is at the index equal to
 the length of the string:
 
 ```
-?- S = "Hello.", string_length(S, Len), string_code(Len, S, Last).
+?- S = "Hello.", string_length(S, Len),
+   string_code(Len, S, Last).
 S = "Hello.",
 Len = 6,
 Last = 46.

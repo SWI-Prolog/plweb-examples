@@ -19,7 +19,9 @@ Count, and count subject to a condition:
 ?- aggregate_all(count, order_line(_, alice, _, _, _), N).
 N = 3.
 
-?- aggregate_all(count, (order_line(_, _, _, Q, _), Q >= 10), N).
+?- aggregate_all(count,
+                 (order_line(_, _, _, Q, _), Q >= 10),
+                 N).
 N = 2.
 ```
 
@@ -27,7 +29,8 @@ The argument of `sum`, `max` and `min` is an arithmetic expression that is
 evaluated for each solution:
 
 ```
-?- aggregate_all(sum(Q*P), order_line(_, alice, _, Q, P), Revenue).
+?- aggregate_all(sum(Q*P), order_line(_, alice, _, Q, P),
+                 Revenue).
 Revenue = 47.
 ```
 
@@ -36,7 +39,8 @@ in a compound template.  This computes an average:
 
 ```
 average_quantity(Product, Avg) :-
-    aggregate_all(sum(Q)+count, order_line(_, _, Product, Q, _), Sum+Count),
+    aggregate_all(sum(Q)+count, order_line(_, _, Product, Q, _),
+                  Sum+Count),
     Count > 0,
     Avg is Sum/Count.
 ```

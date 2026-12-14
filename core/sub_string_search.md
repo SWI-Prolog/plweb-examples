@@ -18,7 +18,9 @@ Combined with aggregate_all/3 this counts occurrences, e.g. the
 number of lines in a text:
 
 ```
-?- aggregate_all(count, sub_string("one\ntwo\nthree\n", _, _, _, "\n"), N).
+?- aggregate_all(count,
+                 sub_string("one\ntwo\nthree\n", _, _, _, "\n"),
+                 N).
 N = 3.
 ```
 
@@ -28,7 +30,9 @@ module name into its package and the last component.
 
 ```
 split_last_dot(Name, Package, Last) :-
-    aggregate_all(min(After), sub_string(Name, _, _, After, "."), A),
+    aggregate_all(min(After),
+                  sub_string(Name, _, _, After, "."),
+                  A),
     sub_string(Name, Before, 1, A, "."),
     sub_string(Name, 0, Before, _, Package),
     sub_string(Name, _, A, 0, Last).

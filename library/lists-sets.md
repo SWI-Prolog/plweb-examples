@@ -35,7 +35,7 @@ X = [a, c].
 
 ## Dubious behavior
 
-```
+```wrong
 ?- intersection([a,b,c], [b,E], X).
 E = a,
 X = [a, b].
@@ -47,7 +47,7 @@ X = [c].
 Insufficient instantiation also leads to problems
 
 
-```
+```wrong
 ?- subtract([a,b,c], X, [c]).
 false.
 ```
@@ -55,7 +55,7 @@ false.
 Note that duplicates in the input may result in duplicates in the output
 (example by Boris).
 
-```
+```wrong
 ?- intersection([a,b,a], [b,a,b], I).
 I = [a, b, a].
 ```

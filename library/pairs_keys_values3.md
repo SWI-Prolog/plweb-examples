@@ -14,7 +14,8 @@ rank_tags(Tags, Counts, Ranked) :-
 ```
 
 ```
-?- rank_tags([prolog, lisp, haskell, c], [12, 3, 7, 12], Ranked).
+?- rank_tags([prolog, lisp, haskell, c], [12, 3, 7, 12],
+             Ranked).
 Ranked = [prolog, c, haskell, lisp].
 ```
 
@@ -26,7 +27,10 @@ The other direction splits a list of pairs, for example the result of
 findall/3 collecting two things at once:
 
 ```
-?- findall(Name-Age, member(person(Name, Age), [person(ann, 31), person(bob, 25)]), Pairs),
+?- findall(Name-Age,
+           member(person(Name, Age),
+                  [person(ann, 31), person(bob, 25)]),
+           Pairs),
    pairs_keys_values(Pairs, Names, Ages).
 Pairs = [ann-31, bob-25],
 Names = [ann, bob],

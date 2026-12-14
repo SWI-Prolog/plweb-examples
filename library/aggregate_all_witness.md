@@ -32,7 +32,8 @@ The witness can be any term, for example to return both ends of the
 longest connection:
 
 ```
-?- aggregate_all(max(M, From-To), connection(From, To, _, M), max(Max, Route)).
+?- aggregate_all(max(M, From-To), connection(From, To, _, M),
+                 max(Max, Route)).
 Max = 480,
 Route = amsterdam-paris.
 ```
@@ -44,9 +45,12 @@ Use `set(Template)` to collect the distinct answers as a sorted list, or
 `count` together with distinct/2 to count them:
 
 ```
-?- aggregate_all(set(To), connection(amsterdam, To, _, _), Destinations).
+?- aggregate_all(set(To), connection(amsterdam, To, _, _),
+                 Destinations).
 Destinations = [berlin, paris].
 
-?- aggregate_all(count, distinct(To, connection(amsterdam, To, _, _)), N).
+?- aggregate_all(count,
+                 distinct(To, connection(amsterdam, To, _, _)),
+                 N).
 N = 2.
 ```

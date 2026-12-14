@@ -20,10 +20,12 @@ fetch(Key, Term) :-
 bind(Value=Value).
 ```
 
-```
+```wrong
 ?- X = f(X), assertz(stored(x, X, [])).
 ERROR: Cannot represent due to `cyclic_term'
+```
 
+```
 ?- X = [a,b|X], store(loop, X).
 X = [a, b|X].
 

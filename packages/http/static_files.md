@@ -9,7 +9,9 @@ directory under `/` on the server.
 :- use_module(library(http/http_server)).
 :- use_module(library(http/http_files)).
 
-:- http_handler(root(.), http_reply_from_files('.', []), [prefix]).
+:- http_handler(root(.),
+                http_reply_from_files('.', []),
+                [prefix]).
 ```
 
 Now, start the server and visit   http://localhost:8080/.

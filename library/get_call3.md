@@ -28,7 +28,8 @@ get_returns/2.  The second call finds the answers in the table without
 evaluating `c/2`:
 
 ```
-?- get_call(c(a,T), _Trie, Template), get_returns(_Trie, Template).
+?- get_call(c(a,T), _Trie, Template),
+   get_returns(_Trie, Template).
 T = b,
 Template = ret(b) ;
 T = c,

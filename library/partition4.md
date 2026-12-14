@@ -11,12 +11,14 @@ connect_option(port(_)).
 connect_option(timeout(_)).
 
 connect(Options) :-
-    partition(connect_option, Options, ConnectOptions, StreamOptions),
-    format("connect: ~p~nstream:  ~p~n", [ConnectOptions, StreamOptions]).
+    partition(connect_option, Options, Connect, Stream),
+    format("connect: ~p~nstream:  ~p~n", [Connect, Stream]).
 ```
 
 ```
-?- connect([host(localhost), encoding(utf8), port(8080), type(text)]).
+?- connect([ host(localhost), encoding(utf8),
+             port(8080), type(text)
+           ]).
 connect: [host(localhost),port(8080)]
 stream:  [encoding(utf8),type(text)]
 true.

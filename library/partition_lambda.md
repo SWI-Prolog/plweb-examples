@@ -7,11 +7,13 @@ inside the lambda body.
 
 ```
 pass_fail(Min, Scores, Passed, Failed) :-
-    partition([_Name-Score]>>(Score >= Min), Scores, Passed, Failed).
+    partition([_Name-Score]>>(Score >= Min),
+              Scores, Passed, Failed).
 ```
 
 ```
-?- pass_fail(60, [ann-72, bob-45, cyd-60, dan-59], Passed, Failed).
+?- pass_fail(60, [ann-72, bob-45, cyd-60, dan-59],
+             Passed, Failed).
 Passed = [ann-72, cyd-60],
 Failed = [bob-45, dan-59].
 ```

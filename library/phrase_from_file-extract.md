@@ -19,7 +19,8 @@ cmake_cache_value(File, Key, Value) :-
     atom_codes(Value, Codes).
 
 cache_value(Key, Value) -->
-    string(_), "\n", Key, ":", string_without("=\n", _Type), "=",
+    string(_), "\n", Key, ":",
+    string_without("=\n", _Type), "=",
     !,
     string_without("\n", Value),
     remainder(_).
@@ -37,7 +38,8 @@ SWIPL_PACKAGES_X:BOOL=ON
 ```
 
 ```
-?- cmake_cache_value('CMakeCache.txt', 'CMAKE_BUILD_TYPE', Type).
+?- cmake_cache_value('CMakeCache.txt', 'CMAKE_BUILD_TYPE',
+                     Type).
 Type = 'Release'.
 ?- cmake_cache_value('CMakeCache.txt', 'NO_SUCH_KEY', Value).
 false.
@@ -46,10 +48,14 @@ false.
 The grammar must describe the _whole_ file.  If remainder//1 is left
 out, the match fails unless the file ends with the matched text:
 
-```
+```wrong
 ?- phrase_from_file((string(_), "Release"), 'CMakeCache.txt').
 false.
-?- phrase_from_file((string(_), "Release", remainder(_)), 'CMakeCache.txt').
+```
+
+```
+?- phrase_from_file((string(_), "Release", remainder(_)),
+                    'CMakeCache.txt').
 true ;
 false.
 ```

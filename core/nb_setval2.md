@@ -7,12 +7,16 @@ failure-driven loop.  Only the nb_ version keeps the count:
 
 ```
 ?- b_setval(v, 0),
-   (   between(1, 3, _), b_getval(v, C0), C is C0+1, b_setval(v, C), fail
+   (   between(1, 3, _),
+       b_getval(v, C0), C is C0+1, b_setval(v, C),
+       fail
    ;   b_getval(v, N)
    ).
 N = 0.
 ?- nb_setval(v, 0),
-   (   between(1, 3, _), nb_getval(v, C0), C is C0+1, nb_setval(v, C), fail
+   (   between(1, 3, _),
+       nb_getval(v, C0), C is C0+1, nb_setval(v, C),
+       fail
    ;   nb_getval(v, N)
    ).
 N = 3.
@@ -22,7 +26,7 @@ N = 3.
 
 It is tempting to wrap this in a predicate:
 
-```
+```wrong
 count_solutions(Goal, Count) :-
     nb_setval(solutions, 0),
     (   call(Goal),
@@ -38,7 +42,7 @@ This does not work when calls are nested.  All calls share the single
 variable `solutions`, so the inner call resets the counter of the
 outer one:
 
-```
+```wrong
 ?- count_solutions(member(_, [a,b,c]), N).
 N = 3.
 ?- count_solutions((member(_, [a,b]),
@@ -50,7 +54,10 @@ Use aggregate_all/3 instead.  It is reentrant and does not need a
 global name:
 
 ```
-?- aggregate_all(count, (member(_, [a,b]),
-                         aggregate_all(count, member(_, [1,2,3]), _)), N).
+?- aggregate_all(count,
+                 ( member(_, [a,b]),
+                   aggregate_all(count, member(_, [1,2,3]), _)
+                 ),
+                 N).
 N = 2.
 ```

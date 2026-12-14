@@ -7,14 +7,14 @@ Other threads do not see it, for example HTTP server workers.  Nor
 does a saved state, because the directive is not run when the state
 starts.
 
-```
-:- nb_setval(limit, 10).            % do not do this
+```wrong
+:- nb_setval(limit, 10).
 
 limit(L) :-
     nb_getval(limit, L).
 ```
 
-```
+```wrong
 ?- limit(L).
 L = 10.
 ?- thread_create(limit(_), _Id), thread_join(_Id, Status).

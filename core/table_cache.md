@@ -12,7 +12,8 @@ message in the example shows when the body actually runs.
 
 price_range(Category, Low, High) :-
     format("Computing range for ~w~n", [Category]),
-    aggregate_all(min(P)+max(P), product(_, Category, P), Low+High).
+    aggregate_all(min(P)+max(P), product(_, Category, P),
+                  Low+High).
 
 product(apple,  fruit, 0.40).
 product(banana, fruit, 0.25).

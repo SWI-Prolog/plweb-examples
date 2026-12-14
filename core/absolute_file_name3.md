@@ -4,7 +4,8 @@ The answers below depend on where SWI-Prolog is installed and on the
 current directory.  With `swipl` started in `/usr/lib/swipl/library`:
 
 ```
-?- absolute_file_name('lists.pl', Abs, [access(read)]).  % unchecked
+?- absolute_file_name('lists.pl', Abs,
+                      [access(read)]).  % unchecked
 Abs = '/usr/lib/swipl/library/lists.pl'.
 ```
 
@@ -13,9 +14,12 @@ sets the extensions to search for.
 
 ```
 ?- absolute_file_name(library(lists), Abs,
-                      [access(read), file_type(prolog)]).  % unchecked
+                      [ access(read),
+                        file_type(prolog)
+                      ]).  % unchecked
 Abs = '/usr/lib/swipl/library/lists.pl'.
-?- absolute_file_name(path(ls), Abs, [access(execute)]).  % unchecked
+?- absolute_file_name(path(ls), Abs,
+                      [access(execute)]).  % unchecked
 Abs = '/usr/bin/ls'.
 ```
 
@@ -32,6 +36,7 @@ user:file_search_path(data, '/usr/local/share/data').
 ```
 
 ```
-?- absolute_file_name(data(myfile), Abs, [access(read)]).  % unchecked
+?- absolute_file_name(data(myfile), Abs,
+                      [access(read)]).  % unchecked
 Abs = '/home/bob/data/myfile'.
 ```

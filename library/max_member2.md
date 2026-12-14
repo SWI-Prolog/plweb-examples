@@ -42,6 +42,7 @@ shorter_or_equal(S1, S2) :-
 ```
 
 ```
-?- max_member(shorter_or_equal, Longest, ["pear", "banana", "fig"]).
+?- max_member(shorter_or_equal, Longest,
+              ["pear", "banana", "fig"]).
 Longest = "banana".
 ```

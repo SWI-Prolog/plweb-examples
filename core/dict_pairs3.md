@@ -33,10 +33,12 @@ Query = 'page=2&q=prolog'.
 Duplicate keys raise an error.  Remove them first if the source may
 contain duplicates, e.g. by keeping only the first value per key:
 
-```
+```wrong
 ?- dict_pairs(D, _, [a-1, b-2, a-3]).
 ERROR: Duplicate key: a
+```
 
+```
 ?- sort(1, @<, [a-1, b-2, a-3], Unique),
    dict_pairs(D, _, Unique).
 Unique = [a-1, b-2],
