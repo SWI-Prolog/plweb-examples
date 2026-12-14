@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Reading the output of an external command
 
 Setup creates the process and the pipe.  Cleanup closes the pipe,
