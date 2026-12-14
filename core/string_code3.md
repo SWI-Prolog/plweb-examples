@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Scanning a string by position
 
 string_code/3 accesses one character by its index.  You do not need
