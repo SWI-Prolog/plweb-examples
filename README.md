@@ -78,9 +78,11 @@ use more advanced ordering.
     is faster and names the set.
   - When using lambdas, import library(apply) and library(yall)
     explicitly.  The lambda is then compiled; otherwise it is copied
-    and interpreted on every call, which is several times slower.
-    Declare variables of the clause that are used in the lambda body
-    as free: `{Min}/[X]>>(X >= Min)`.
+    and interpreted on every call, which is several times slower and
+    treats variables shared with the clause differently.  Declare
+    variables of the clause that are used in the lambda body as free:
+    `{Min}/[X]>>(X >= Min)`.  The code then behaves the same in both
+    cases.
   - Clear tables with abolish_table_subgoals/1.  abolish_all_tables/0
     is only acceptable in small, isolated programs.
   - For lists of numbers use the arithmetic predicates, e.g.,
