@@ -16,14 +16,24 @@ stream_line(In, Line) :-
     ).
 ~~~
 
-This will backtrack over consecutive lines in the input. If we use the [[Unix dictionary words][https://en.wikipedia.org/wiki/Words_(Unix)]]:
+This will backtrack over consecutive lines in the input.
+
+Given `words.txt`:
+
+```text
+aardvark
+abacus
+abandon
+abbey
+```
 
 ~~~
-?- file_line("/usr/share/dict/words", Word).
-Word = "A" ;
-Word = "a" ;
-Word = "aa" ;
-Word = "aal" ; % and so on
+?- file_line("words.txt", Word).
+Word = "aardvark" ;
+Word = "abacus" ;
+Word = "abandon" ;
+Word = "abbey" ;
+false.
 ~~~
 
 This doesn't load all lines to memory, so it can be used with very large files.

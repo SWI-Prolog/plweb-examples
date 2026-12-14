@@ -5,12 +5,16 @@ Although the `broadcast` networks are the default.
 advantage that you do not need to know your IP address and, with router
 support, they can be used on a WAN. Therefore simplest way to initialise
 the network to make two or more processes communicate on a LAN is using
-a `multicast` network:
+a `multicast` network.  The message is received by a background
+thread, so `hello` is printed after the toplevel has answered:
 
 ```
 ?- udp_broadcast_initialize(ip(239,0,0,2), [method(multicast)]).
+true.
 ?- listen(write(X), writeln(X)).
-?- broadcast(udp(subnet, write(hello))).
+true.
+?- broadcast(udp(subnet, write(hello))).  % unchecked
+true.
 hello
 ```
 

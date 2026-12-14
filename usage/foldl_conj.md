@@ -11,7 +11,9 @@ by Richard O'Keefe)
 
 ```
 flip_conj(Goal, (Goal, Conj), Conj).
+```
 
+```
 ?- foldl(flip_conj, [p, q, r], Conj, true).
 Conj =  (p, q, r, true).
 ```

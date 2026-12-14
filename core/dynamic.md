@@ -11,9 +11,11 @@ are realized using library(persistency).
 
 ```
 ?- assertz(p(a)).
+true.
 ?- p(X).
 X = a.
 ?- retractall(p(_)).
+true.
 ?- p(X).
 false.
 ```

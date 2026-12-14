@@ -8,12 +8,23 @@ file_lines(File, Lines) :-
 
 stream_lines(In, Lines) :-
     read_string(In, _, Str),
-    split_string(Str, "\n", "", Lines).
+    string_lines(Str, Lines).
 ```
 
-This loads all lines to memory as strings. If we use the [[Unix dictionary words][https://en.wikipedia.org/wiki/Words_(Unix)]]:
+This loads all lines to memory as strings.  string_lines/2 removes the
+newline at the end of the last line, so there is no empty string at the
+end of the list.
+
+Given `words.txt`:
+
+```text
+aardvark
+abacus
+abandon
+abbey
+```
 
 ```
-?- file_lines("/usr/share/dict/words", Lines).
-Words = ["A", "a", "aa", "aal", "aalii", "aam", "Aani", "aardvark", "aardwolf"|...].
+?- file_lines("words.txt", Lines).
+Lines = ["aardvark", "abacus", "abandon", "abbey"].
 ```
