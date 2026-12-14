@@ -1,37 +1,35 @@
 <!-- unapproved -->
-<!-- review: You don't have to get the PID and wait for it.  If you do not get the pid, reading will block until end-of-file -->
 # Reading the output of an external command
 
-Setup creates the process and the pipe.  Both must be released
-however Goal ends, so Cleanup closes the pipe and waits for the
-process.  Waiting also collects the exit status.  If you leave it
-out, the process stays a zombie until Prolog exits.
+Setup creates the process and the pipe.  Cleanup closes the pipe,
+however Goal ends.  read_string/3 reads until end of file, which is
+when the process terminates.
 
 ```
 :- use_module(library(process)).
 
-command_output(Exe, Args, Output, Status) :-
+command_output(Exe, Args, Output) :-
     setup_call_cleanup(
-        process_create(Exe, Args,
-                       [ stdout(pipe(Out)),
-                         process(PID)
-                       ]),
+        process_create(Exe, Args, [stdout(pipe(Out))]),
         read_string(Out, _, Output),
-        ( close(Out),
-          process_wait(PID, Status)
-        )).
+        close(Out)).
 ```
 
 ```
-?- command_output(path(uname), ['-s'], Out, Status).
-Out = "Linux\n",
-Status = exit(0).
-?- command_output(path(false), [], Out, Status).
-Out = "",
+?- command_output(path(uname), ['-s'], Out).
+Out = "Linux\n".
+```
+
+As we do not ask for the process id, process_create/3 waits for the
+process when the pipe is closed.  If the process does not exit with
+status 0, close/1 raises an exception:
+
+```
+?- catch(command_output(path(false), [], _),
+         error(process_error(_, Status), _),
+         true).
 Status = exit(1).
 ```
 
-Status is bound by Cleanup.  This works here because read_string/3 is
-deterministic, so Cleanup has run when setup_call_cleanup/3 returns.
-If Goal leaves a choice point, Cleanup runs later and Status may still
-be unbound.
+Use the option process(PID) and process_wait/2 if you need the exit
+status.

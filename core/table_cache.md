@@ -1,5 +1,4 @@
 <!-- unapproved -->
-<!-- review: abolish_all_tables is a bit too crude.  abolish_table_subgoals/1 might be more appropriate here. -->
 # Using tabling to cache a computed result
 
 Tabling is also a simple way to cache the result of an expensive
@@ -34,6 +33,15 @@ High = 1.2.
 ```
 
 The cache is not updated when `product/3` changes.  Use
-abolish_all_tables/0 to clear it, or declare both predicates as
-`incremental` (see table/1).  If the cache is used by multiple
-threads, consider `:- table price_range/3 as shared.`
+abolish_table_subgoals/1 to clear it, or declare both predicates as
+`incremental` (see table/1):
+
+```
+?- abolish_table_subgoals(price_range(_, _, _)),
+   price_range(fruit, Low, High).
+Computing range for fruit
+Low = 0.25,
+High = 1.2.
+```
+
+If the cache is used by multiple threads, consider `:- table price_range/3 as shared.`

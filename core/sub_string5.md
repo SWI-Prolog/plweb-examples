@@ -1,6 +1,4 @@
 <!-- unapproved -->
-<!-- review: Add a link to DCGs, which are a clear, more traditional replacement -->
-<!-- review: Also point at sub_atom/5, which is ISO -->
 # Parsing lines with sub_string/5
 
 Because the arguments of sub_string/5 may be unbound, one predicate
@@ -44,3 +42,9 @@ R = (port="8080").
 ?- config_line("title = \"a = b\"", R).
 R = (title="a = b").
 ```
+
+sub_atom/5 is the ISO standard equivalent for atoms.  For anything
+more complex than this, consider
+[DCGs](https://www.swi-prolog.org/pldoc/man?section=DCG): a grammar
+describes the format more clearly than a sequence of sub_string/5
+calls.  See phrase/2 and library(dcg/basics).

@@ -1,6 +1,4 @@
 <!-- unapproved -->
-<!-- review: use max_list/2 for lists holding numbers as SWI-Prolog defines standard order of mixed type numbers differently than ISO. -->
-<!-- review: refer to `@=</2` to get a predicate link -->
 # Finding the element with the highest score
 
 max_member/2 uses the standard order of terms.  As `Key-Value` pairs are
@@ -20,12 +18,12 @@ Player = bob.
 If two pairs have the same key, the pair with the larger value wins:
 `31-bob` is larger than `31-amy` in the standard order of terms.
 
-Because the standard order compares numbers by value, max_member/2
-also works for lists of mixed integers and floats, but atoms
-are compared alphabetically:
+For a list of numbers, use max_list/2, which compares arithmetically.
+The standard order of terms in SWI-Prolog compares integers and floats
+differently than ISO.  Atoms are compared alphabetically:
 
 ```
-?- max_member(X, [3, 2.5, 10]).
+?- max_list([3, 2.5, 10], X).
 X = 10.
 
 ?- max_member(X, ['3', '25', '10']).
@@ -33,7 +31,7 @@ X = '3'.
 ```
 
 Use max_member/3 to compare using a different ordering, for example by
-the length of a string.  Like `@=<`, the comparison predicate must succeed
+the length of a string.  Like `@=</2`, the comparison predicate must succeed
 if its first argument is not larger than its second:
 
 ```

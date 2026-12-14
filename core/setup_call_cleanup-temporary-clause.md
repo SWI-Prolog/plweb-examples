@@ -1,5 +1,4 @@
 <!-- unapproved -->
-<!-- review: Using memberchk(X, List) with a ground list is poor style and slow.  Better create a fact holding the values you accept and call that.  That is faster as well as cleaner to say what the set is about -->
 # Temporarily adding a clause: collecting messages
 
 A common pattern is to add a clause for the duration of a goal.  Use
@@ -12,11 +11,14 @@ errors printed by Goal instead of printing them.
 :- thread_local collected/1.
 :- meta_predicate collect_messages(0, -).
 
+collect_kind(warning).
+collect_kind(error).
+
 collect_messages(Goal, Messages) :-
     retractall(collected(_)),
     setup_call_cleanup(
         asserta((user:thread_message_hook(Term, Kind, _Lines) :-
-                     memberchk(Kind, [warning, error]),
+                     collect_kind(Kind),
                      assertz(collected(Kind-Term))),
                 Ref),
         once(Goal),

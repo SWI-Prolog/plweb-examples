@@ -1,14 +1,21 @@
 <!-- unapproved -->
-<!-- review: explicitly import library(yall), as not doing so leads to very slow code.  We must also explicitly import library(apply) as otherwise we still get slow code -->
 # Using partition/4 with a lambda expression
 
-Using library(yall), the test can be written in place.  Variables that
-are bound when partition/4 is called, such as `Min` below, can be used
-inside the lambda body.
+Using library(yall), the test can be written in place.  Variables
+from the clause that are used inside the lambda body, such as `Min`
+below, must be declared using `{Free}/Lambda`.
+
+Import library(apply) and library(yall) explicitly.  The compiler then
+translates the lambda into a helper predicate.  If the predicates are
+autoloaded, the lambda is copied and interpreted on each call, which is
+several times slower.
 
 ```
+:- use_module(library(apply)).
+:- use_module(library(yall)).
+
 pass_fail(Min, Scores, Passed, Failed) :-
-    partition([_Name-Score]>>(Score >= Min),
+    partition({Min}/[_Name-Score]>>(Score >= Min),
               Scores, Passed, Failed).
 ```
 

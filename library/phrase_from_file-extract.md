@@ -1,5 +1,4 @@
 <!-- unapproved -->
-<!-- review: use string(Key) rather than Key -->
 # Extracting a single value from a file
 
 To find one item in a file you can describe the content before it as
@@ -20,7 +19,7 @@ cmake_cache_value(File, Key, Value) :-
     atom_codes(Value, Codes).
 
 cache_value(Key, Value) -->
-    string(_), "\n", Key, ":",
+    string(_), "\n", string(Key), ":",
     string_without("=\n", _Type), "=",
     !,
     string_without("\n", Value),
