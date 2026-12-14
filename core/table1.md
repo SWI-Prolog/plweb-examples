@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: in the current version, the order of results in a tabled call is the order in which the results were added to the table.  Anyway, the ordering adds little to the argument -->
 # Transitive closure over a cyclic relation
 
 The most common use of tabling is computing the transitive closure of a
