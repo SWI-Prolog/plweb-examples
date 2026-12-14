@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Converting a dict into a term
 
 dict_pairs/3 returns the keys of a dict in standard order.
