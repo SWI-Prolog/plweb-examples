@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Temporarily adding a clause: collecting messages
 
 A common pattern is to add a clause for the duration of a goal.  Use
