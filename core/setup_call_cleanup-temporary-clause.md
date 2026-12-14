@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: Using memberchk(X, List) with a ground list is poor style and slow.  Better create a fact holding the values you accept and call that.  That is faster as well as cleaner to say what the set is about -->
 # Temporarily adding a clause: collecting messages
 
 A common pattern is to add a clause for the duration of a goal.  Use
