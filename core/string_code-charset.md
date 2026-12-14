@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Using a string as a set of characters
 
 If the index is unbound, `string_code(_, Set, C)` is true when
