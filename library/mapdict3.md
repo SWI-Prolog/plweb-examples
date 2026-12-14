@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Transforming the values of a dict
 
 mapdict/3 calls a goal for every key of a dict and builds a new dict
