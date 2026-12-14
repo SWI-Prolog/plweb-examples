@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: in addition to being slower, the semantics differ for variables shared with the body -->
 # Using partition/4 with a lambda expression
 
 Using library(yall), the test can be written in place.  Variables
