@@ -108,6 +108,19 @@ https://www.swi-prolog.org/examples/review.  To approve an example,
 check it and remove this line.  The site hides the line; GitHub does
 not show it either, as it is an HTML comment.
 
+If an example needs more work, keep the marker and add a review note,
+an HTML comment starting with `review:`.  A note may span several
+lines and a file may have several notes:
+
+    <!-- unapproved -->
+    <!-- review: use a real world data source rather than
+         a toy list -->
+
+Notes are not shown with the example and are not part of the text API.
+They are listed with the example at /examples/review.  Whoever reworks
+the example removes the notes it addresses, but keeps the marker: only
+the reviewer approves.
+
 ## Tools for writing examples
 
 The other tools help to write examples from real code.  They use a
