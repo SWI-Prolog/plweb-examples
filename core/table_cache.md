@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Using tabling to cache a computed result
 
 Tabling is also a simple way to cache the result of an expensive
