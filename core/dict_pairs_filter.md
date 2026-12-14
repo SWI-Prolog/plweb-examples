@@ -1,4 +1,6 @@
 <!-- unapproved -->
+<!-- review: this is fine for filtering.  For transforming oen typically
+     uses mapdict/2-4 -->
 # Filtering and transforming a dict using dict_pairs/3
 
 To process all entries of a dict, translate it to pairs, process the
