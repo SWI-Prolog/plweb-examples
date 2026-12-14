@@ -55,6 +55,8 @@ use more advanced ordering.
   - Avoid answers that depend on the environment: absolute paths, time,
     thread ids, platform.  If that is impossible, end the query with
     `% unchecked`.
+  - Anonymous dicts use the tag `#`: `#{a:1}` rather than `_{a:1}`, and
+    `dict_pairs(Dict, #, Pairs)` to create one.
   - Mark code that shows a mistake to avoid, a pitfall or surprising
     behaviour with ```` ```wrong ````.  The website shows such blocks
     with a red border.  They are checked like other blocks, so a

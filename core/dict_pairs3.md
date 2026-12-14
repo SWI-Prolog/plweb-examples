@@ -24,7 +24,7 @@ In the other direction, the pairs come out ordered by key, which is
 handy to pass a dict to a predicate that expects pairs.
 
 ```
-?- dict_pairs(_{q:"prolog", page:2}, _, Pairs),
+?- dict_pairs(#{q:"prolog", page:2}, _, Pairs),
    uri_query_components(Query, Pairs).
 Pairs = [page-2, q-"prolog"],
 Query = 'page=2&q=prolog'.
@@ -34,13 +34,13 @@ Duplicate keys raise an error.  Remove them first if the source may
 contain duplicates, e.g. by keeping only the first value per key:
 
 ```wrong
-?- dict_pairs(D, _, [a-1, b-2, a-3]).
+?- dict_pairs(D, #, [a-1, b-2, a-3]).
 ERROR: Duplicate key: a
 ```
 
 ```
 ?- sort(1, @<, [a-1, b-2, a-3], Unique),
-   dict_pairs(D, _, Unique).
+   dict_pairs(D, #, Unique).
 Unique = [a-1, b-2],
-D = _{a:1, b:2}.
+D = #{a:1, b:2}.
 ```

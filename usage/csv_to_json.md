@@ -36,7 +36,7 @@ main :-
 row_dict(Names, Row, Dict) :-
     Row =.. [row|Fields],
     pairs_keys_values(Data, Names, Fields),
-    dict_create(Dict, _, Data).
+    dict_create(Dict, #, Data).
 ~~~
 
  __Note__: versions before 9.3.33 must use library(http/json) instead of

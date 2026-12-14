@@ -15,7 +15,7 @@ dict_row(Dict, Header, Row) :-
 ```
 
 ```
-?- dict_row(_{name:"Ann", age:31, city:"Paris"}, Header, Row).
+?- dict_row(#{name:"Ann", age:31, city:"Paris"}, Header, Row).
 Header = row(age, city, name),
 Row = row(31, "Paris", "Ann").
 ```
