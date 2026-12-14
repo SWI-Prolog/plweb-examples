@@ -73,6 +73,13 @@ use more advanced ordering.
     and constraints.  Use maplist/2.., include/3, exclude/3 or
     foldl/4.  If the data is a collection, write it as facts; then
     findall/3 is fine.
+  - To collect, count or check solutions, follow the table in
+    usage/collecting-solutions.md.  In short: aggregate_all/3 to
+    count, sum or collect a set (not findall/3 followed by length/2
+    or sort/2); setof/3 and bagof/3 only if you want grouping or
+    failure when there are no solutions; `\+ \+ Goal` or once/1 to
+    test for a solution (not findall/3 and a test for `[]`); forall/2
+    rather than `\+ (Goal, \+ Test)`.
   - To test membership of a fixed set, define facts (`level(warning).`,
     `level(error).`) rather than `memberchk(X, [warning, error])`.  This
     is faster and names the set.
