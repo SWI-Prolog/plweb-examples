@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Finding the best solution with aggregate_all/3
 
 The templates `max(Expr, Witness)` and `min(Expr, Witness)` return the
