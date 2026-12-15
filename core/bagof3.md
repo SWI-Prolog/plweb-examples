@@ -1,4 +1,5 @@
 <!-- unapproved -->
+<!-- review: Make a link to group_by/4 and describe the relation -->
 # Time series per sensor with bagof/3
 
 bagof/3 groups solutions like setof/3, but keeps duplicates and the
