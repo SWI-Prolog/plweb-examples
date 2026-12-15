@@ -1,4 +1,7 @@
 <!-- unapproved -->
+<!-- review: This is the obvious usage of paging, but alternatively one can use findnsold/4.
+     That does not start over.  If you need to preserver the context you can store that in
+    an engine. -->
 # Pages of results with offset/2 and limit/2
 
 offset/2 skips the first solutions of a goal.  Together with limit/2
