@@ -1,8 +1,4 @@
 <!-- unapproved -->
-<!-- review: sort/2 and order_by/2 are both applicable to many situations
-     on this page.  Possibly ordering should be a distinct set of tasks
-     in this table, using order_by to order solutions, sort/2, msort/2 and
-     sort/4 -->
 # Choosing between findall/3, setof/3, aggregate_all/3 and maplist/3
 
 Many tasks over lists and solutions can be written in several ways.
@@ -21,7 +17,6 @@ matches your task:
 | Distinct solutions, one at a time      | distinct/1, distinct/2           |
 | Distinct solutions as a sorted list    | findall/3 and sort/2             |
 | The first N solutions                  | limit/2                          |
-| Solutions ordered on a key             | order_by/2                       |
 | Number the solutions                   | call_nth/2                       |
 | Solutions grouped by another variable  | setof/3, bagof/3, group_by/4     |
 | Is there a solution?                   | `\+ \+ Goal` or once/1           |
@@ -29,6 +24,15 @@ matches your task:
 | A side effect for each solution        | forall/2                         |
 | A constraint for each solution         | foreach/2                        |
 | Fold over solutions in constant space  | foldall/4                        |
+
+To order solutions or lists:
+
+| Task                                   | Use                              |
+|----------------------------------------|----------------------------------|
+| Solutions of a goal, ordered on a key  | order_by/2                       |
+| A list, sorted without duplicates      | sort/2                           |
+| A list, sorted with duplicates         | msort/2                          |
+| A list, on a key or in descending order | sort/4                          |
 
 The examples below use these facts:
 
@@ -109,6 +113,35 @@ Names = [ann, cyd].
 Names = [ann, bob, cyd].
 ?- names_aged(99, Names).
 Names = [].
+```
+
+## Ordering: order_by/2 for solutions, sort/4 for lists
+
+order_by/2 orders the solutions of a goal and returns them one at a
+time (see below).  If you have a list, sort it.  sort/2 also removes
+duplicates, which is often not what you want for data:
+
+```wrong
+?- sort([3, 1, 3, 2], L).
+L = [1, 2, 3].
+```
+
+```
+?- msort([3, 1, 3, 2], L).
+L = [1, 2, 3, 3].
+?- sort(0, @>=, [3, 1, 3, 2], L).
+L = [3, 3, 2, 1].
+```
+
+sort/4 sorts on an argument of the elements.  With `@=<` or `@>=` it
+keeps duplicates, and elements with equal keys keep their order.
+This gives the same order as `order_by([desc(Age)], age(Name, Age))`:
+
+```
+?- findall(Age-Name, age(Name, Age), Ps),
+   sort(1, @>=, Ps, Sorted).
+Ps = [31-ann, 25-bob, 31-cyd],
+Sorted = [31-ann, 31-cyd, 25-bob].
 ```
 
 ## Changing the order and number of solutions
