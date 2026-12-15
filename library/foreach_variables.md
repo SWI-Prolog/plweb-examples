@@ -1,38 +1,55 @@
 <!-- unapproved -->
-# foreach/2 does not constrain the variables of a list
+# The variables of foreach/2
 
-foreach/2 collects the solutions of the generator with findall/3.
-Variables in these solutions are fresh copies.  If the generator
-enumerates a list of variables, the goal constrains the copies and
-the variables in the list stay free:
+foreach/2 proves an instance of the goal for each solution of the
+generator.  In each instance, the variables that the goal shares
+with the generator have the value of that solution.  The other
+variables are not copied: the elements of the list below are the
+same variables in every instance, so each instance constrains one
+of them:
 
-```wrong
+```
 :- use_module(library(aggregate)).
-:- use_module(library(apply)).
 :- use_module(library(clpfd)).
 
-all_positive_wrong(Vars) :-
-    foreach(member(V, Vars), V #> 0).
+squares(N, Squares) :-
+    length(Squares, N),
+    foreach(nth1(I, Squares, S), S #= I*I).
+```
+
+```
+?- squares(4, L).
+L = [1, 4, 9, 16].
+```
+
+A variable that appears only in the goal is also the same in every
+instance.  Here `I2` must be 1 in the first instance and 4 in the
+second, so the goal fails:
+
+```wrong
+squares_wrong(N, Squares) :-
+    length(Squares, N),
+    foreach(nth1(I, Squares, S), (I2 is I*I, S #= I2)).
 ```
 
 ```wrong
-?- all_positive_wrong([X, Y]), X = -1.
-X = -1.
-```
-
-For a list of variables use maplist/2, or `ins/2` for a domain:
-
-```
-all_positive(Vars) :-
-    maplist(#<(0), Vars).
-```
-
-```
-?- all_positive([X, Y]), X = -1.
-false.
-?- [X, Y] ins 1..sup, X = -1.
+?- squares_wrong(2, L).
 false.
 ```
 
-foreach/2 fits generators that produce values, such as facts or
-between/3 enumerating indices.
+Compute such values in the generator, so they are part of each
+solution:
+
+```
+squares_gen(N, Squares) :-
+    length(Squares, N),
+    foreach(( nth1(I, Squares, S), I2 is I*I ), S #= I2).
+```
+
+```
+?- squares_gen(4, L).
+L = [1, 4, 9, 16].
+```
+
+Versions up to SWI-Prolog 11.1.1 constrained copies of the list
+elements, so squares/2 left the list unbound.

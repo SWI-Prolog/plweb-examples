@@ -57,10 +57,11 @@ course_students(Pairs) :-
 Pairs = [logic-[ann, bob, cyd], prolog-[ann, bob]].
 ```
 
-If you do not need groups, aggregate_all/3 with `set(S)` is simpler,
-as it needs no `^`:
+If you do not need groups and want `[]` if there are no
+solutions, use findall/3 and sort/2.  This needs no `^`:
 
 ```
-?- aggregate_all(set(S), enrolled(S, _, _), Students).
+?- findall(S, enrolled(S, _, _), Ss), sort(Ss, Students).
+Ss = [bob, ann, ann, cyd, bob, ann],
 Students = [ann, bob, cyd].
 ```
