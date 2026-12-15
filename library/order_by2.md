@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # The largest files with order_by/2
 
 order_by/2 returns the solutions of a goal sorted on one or more
