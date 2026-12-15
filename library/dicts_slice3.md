@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Selecting columns from a list of records
 
 dicts_slice/3 keeps only the given keys of each dict, like selecting

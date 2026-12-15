@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Checking the keys of a record
 
 A record read from an external source, e.g. a JSON object, may lack

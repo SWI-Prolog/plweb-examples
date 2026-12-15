@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Joining two tables of dicts on a key
 
 dicts_join/4 combines the records of two lists that have the same

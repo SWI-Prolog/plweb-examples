@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Converting JSON records to CSV
 
 csv_write_file/2 and csv_write_stream/3 write `row(...)` terms.

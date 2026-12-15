@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Printing a list of uniform records as a table
 
 A list of dicts can be printed as a table if all dicts have the same

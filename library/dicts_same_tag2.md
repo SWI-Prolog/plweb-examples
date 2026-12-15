@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Checking that a batch holds one kind of record
 
 If the tag of a dict names the kind of record, dicts_same_tag/2 checks

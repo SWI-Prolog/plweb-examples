@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Rejecting records with missing fields
 
 dict_no_fill/3 is an `OnEmpty` closure for dicts_to_compounds/4 and

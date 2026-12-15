@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Validating data with forall/2
 
 forall/2 succeeds if the test holds for every solution of the

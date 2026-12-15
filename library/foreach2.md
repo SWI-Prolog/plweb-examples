@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Adding a constraint for each clash with foreach/2
 
 A conference has three time slots.  Talks by the same speaker must

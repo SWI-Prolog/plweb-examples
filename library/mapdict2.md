@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Validating the fields of a dict
 
 mapdict/2 calls a goal with the key and value of every entry of a

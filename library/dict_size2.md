@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Picking the most complete record
 
 Data sources often leave out fields they do not know.  When several

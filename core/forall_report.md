@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Printing a report with forall/2
 
 forall/2 runs an action for every solution of a generator.  Here

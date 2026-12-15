@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Combining two dicts key by key
 
 mapdict/4 calls a goal for each key of dicts that have the same keys.

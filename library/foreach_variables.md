@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # The variables of foreach/2
 
 foreach/2 proves an instance of the goal for each solution of the

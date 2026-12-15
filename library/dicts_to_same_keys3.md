@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Completing records that miss some fields
 
 Records that come from JSON often leave out fields.  Before such

@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Totals per group with aggregate/3
 
 aggregate/3 computes a count, sum, maximum, etc. for each group of

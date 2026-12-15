@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Bytes per status code with foldall/4
 
 foldall/4 calls the folder for each solution of a goal, without

@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Merging partial records that share a key
 
 dicts_join/3 merges the dicts of a list that have the same value for

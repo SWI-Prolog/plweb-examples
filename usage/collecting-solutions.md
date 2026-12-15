@@ -1,4 +1,7 @@
 <!-- unapproved -->
+<!-- review: library(solution_sequences) is missing.  That notably deals better
+     with Distinct solutions -->
+<!-- review: findall/3 and aggregate_all/3,4 loose variable identity -->
 # Choosing between findall/3, setof/3, aggregate_all/3 and maplist/3
 
 Many tasks over lists and solutions can be written in several ways.
@@ -98,7 +101,7 @@ what you need.  A copy of a variable with constraints also copies
 all constraints it is connected to.  The copy is no longer connected
 to the original: binding the original does not affect it.
 
-```
+```wrong
 ?- X in 1..3, findall(X, true, [Y]), X = 1.
 X = 1,
 Y in 1..3.
@@ -119,7 +122,7 @@ and keeps the bindings and constraints of all of them:
 true.
 ?- foreach(between(1, 3, I), dif(I, X)), X = 3.
 false.
-?- length(L, 3), foreach(nth1(I, L, E), E #= 10*I).
+?- length(L, 3), foreach(nth1(I, L, E), E is 10*I).
 L = [10, 20, 30].
 ```
 

@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Writing JSON records with null for missing fields
 
 dict_fill/4 is meant as the `OnEmpty` closure of dicts_to_same_keys/3

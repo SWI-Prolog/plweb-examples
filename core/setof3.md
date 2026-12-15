@@ -1,4 +1,6 @@
 <!-- unapproved -->
+<!-- review: Needs to deal with preserving variables.  This is a
+     notable difference to findall/3.  -->
 # Sorted lists per group with setof/3
 
 setof/3 returns one sorted list without duplicates for each binding

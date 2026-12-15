@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Collecting from several goals into one list with findall/4
 
 findall/4 leaves the tail of the result list open.  Pass that tail to
@@ -30,8 +29,8 @@ difference list, so findall/4 can implement one directly.  Here
 link_lines//1 adds a line for each outgoing link to a report:
 
 ```
-link_lines(Node, Lines, Tail) :-
-    findall(Line, link_line(Node, Line), Lines, Tail).
+link_lines(Node) -->
+    call(findall(Line, link_line(Node, Line)).
 
 link_line(Node, Line) :-
     link(Node, To),
