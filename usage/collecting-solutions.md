@@ -1,4 +1,8 @@
 <!-- unapproved -->
+<!-- review: sort/2 and order_by/2 are both applicable to many situations
+     on this page.  Possibly ordering should be a distinct set of tasks
+     in this table, using order_by to order solutions, sort/2, msort/2 and
+     sort/4 -->
 # Choosing between findall/3, setof/3, aggregate_all/3 and maplist/3
 
 Many tasks over lists and solutions can be written in several ways.
