@@ -1,9 +1,9 @@
 # The largest files with order_by/2
 
-order_by/2 returns the solutions of a goal sorted on one or more
-keys, one solution at a time.  Each key is `asc(Term)` or
-`desc(Term)`; later keys order the solutions that are equal on the
-earlier ones.
+order_by/2 returns the solutions of a goal sorted on the bindings
+of one or more variables, one solution at a time.  Each element of
+the list is `asc(Term)` or `desc(Term)`; later elements order the
+solutions that are equal on the earlier ones.
 
 ```
 :- use_module(library(solution_sequences)).

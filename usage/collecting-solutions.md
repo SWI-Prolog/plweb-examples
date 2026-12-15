@@ -29,7 +29,7 @@ To order solutions or lists:
 
 | Task                                   | Use                              |
 |----------------------------------------|----------------------------------|
-| Solutions of a goal, ordered on a key  | order_by/2                       |
+| Solutions of a goal, ordered by their bindings | order_by/2               |
 | A list, sorted without duplicates      | sort/2                           |
 | A list, sorted with duplicates         | msort/2                          |
 | A list, on a key or in descending order | sort/4                          |
@@ -117,9 +117,10 @@ Names = [].
 
 ## Ordering: order_by/2 for solutions, sort/4 for lists
 
-order_by/2 orders the solutions of a goal and returns them one at a
-time (see below).  If you have a list, sort it.  sort/2 also removes
-duplicates, which is often not what you want for data:
+order_by/2 orders the solutions of a goal on the bindings of one or
+more variables and returns them one at a time (see below).  If you
+have a list, sort it.  sort/2 also removes duplicates, which is
+often not what you want for data:
 
 ```wrong
 ?- sort([3, 1, 3, 2], L).
