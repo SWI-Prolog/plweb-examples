@@ -72,7 +72,8 @@ usage(PI, Uses, Options) :-
         asserta(quiet, Ref),
         findall(Use,
                 ( member(File, Files),
-                  catch(file_use(File, Name, Arity, Defs, Use), _, fail)
+                  catch(file_use(File, Name, Arity, Defs, Use),
+                        error(_,_), fail)
                 ),
                 Uses),
         erase(Ref)).
@@ -136,14 +137,26 @@ file_use(File, Name, Arity, Defs, use(File, Line, Text)) :-
     split_string(Before, "\n", "", BeforeLines),
     length(BeforeLines, Line).
 
+%   Errors while reading a term (syntax errors, errors from term
+%   expansion or directives in the file) skip the term.  If the read
+%   did not advance, stop to avoid looping.  Other exceptions, such as
+%   time_limit_exceeded and aborts, are not caught.
+
 clause_use(In, Name, Arity, Defs, From, To) :-
     repeat,
+      character_count(In, C0),
       catch(prolog_read_source_term(In, Term, _Expanded,
                                      [ subterm_positions(Pos),
                                        syntax_errors(quiet)
                                      ]),
-            _, fail),
-      (   Term == end_of_file
+            error(_,_), Failed = true),
+      (   Failed == true
+      ->  character_count(In, C1),
+          (   C1 =:= C0
+          ->  !, fail
+          ;   fail
+          )
+      ;   Term == end_of_file
       ->  !, fail
       ;   nonvar(Pos),
           arg(1, Pos, From), arg(2, Pos, To),
