@@ -1,7 +1,4 @@
 <!-- unapproved -->
-<!-- review: library(solution_sequences) is missing.  That notably deals better
-     with Distinct solutions -->
-<!-- review: findall/3 and aggregate_all/3,4 loose variable identity -->
 # Choosing between findall/3, setof/3, aggregate_all/3 and maplist/3
 
 Many tasks over lists and solutions can be written in several ways.
@@ -17,8 +14,12 @@ matches your task:
 | All solutions of a goal, maybe none    | findall/3                        |
 | Count the solutions                    | aggregate_all(count, ...)        |
 | Sum, maximum or minimum of solutions   | aggregate_all(sum(X), ...)       |
-| Distinct solutions, sorted             | findall/3 and sort/2             |
-| Solutions grouped by another variable  | setof/3, bagof/3, aggregate/3    |
+| Distinct solutions, one at a time      | distinct/1, distinct/2           |
+| Distinct solutions as a sorted list    | findall/3 and sort/2             |
+| The first N solutions                  | limit/2                          |
+| Solutions ordered on a key             | order_by/2                       |
+| Number the solutions                   | call_nth/2                       |
+| Solutions grouped by another variable  | setof/3, bagof/3, group_by/4     |
 | Is there a solution?                   | `\+ \+ Goal` or once/1           |
 | Do all solutions pass a test?          | forall/2                         |
 | A side effect for each solution        | forall/2                         |
@@ -31,6 +32,7 @@ The examples below use these facts:
 :- use_module(library(aggregate)).
 :- use_module(library(apply)).
 :- use_module(library(clpfd)).
+:- use_module(library(solution_sequences)).
 :- use_module(library(yall)).
 
 age(ann, 31).
@@ -68,12 +70,24 @@ Max = max(31, ann).
 false.
 ```
 
-## Distinct solutions: findall/3 and sort/2, or setof/3
+## Distinct solutions: distinct/2, or findall/3 and sort/2
 
-setof/3 groups the solutions by the variables of the goal that do
-not appear in the template.  It also fails if there are no
-solutions.  If that is not what you want, collect the solutions
-with findall/3 and remove duplicates with sort/2:
+If you handle the solutions one at a time, distinct/2 skips the
+solutions whose witness (here `Age`) was seen before.  It returns
+each solution as soon as it is found and builds no list:
+
+```
+?- distinct(Age, age(_, Age)).
+Age = 31 ;
+Age = 25 ;
+false.
+```
+
+If you need a list, setof/3 seems the obvious choice.  But setof/3
+groups the solutions by the variables of the goal that do not appear
+in the template, and it fails if there are no solutions.  If that is
+not what you want, collect the solutions with findall/3 and remove
+duplicates with sort/2:
 
 ```
 names_aged(Age, Names) :-
@@ -93,11 +107,46 @@ Names = [ann, bob, cyd].
 Names = [].
 ```
 
-## Copying: collect values, not constrained variables
+## Changing the order and number of solutions
 
-findall/3, bagof/3 and setof/3 copy every solution.  This costs
-memory in proportion to the size of the solution, so collect only
-what you need.  A copy of a variable with constraints also copies
+library(solution_sequences) changes the sequence of solutions of a
+goal without collecting them in a list: distinct/1,2 removes
+duplicates, reduced/1,3 removes most duplicates using a table of
+limited size, limit/2 and offset/2 select a range, order_by/2 sorts
+and call_nth/2 numbers the solutions.  They combine freely.  The two
+oldest people, by name if they are of the same age:
+
+```
+?- limit(2, order_by([desc(Age), asc(Name)], age(Name, Age))).
+Age = 31,
+Name = ann ;
+Age = 31,
+Name = cyd.
+```
+
+Except for order_by/2, these predicates do not wait for all
+solutions, and they return the bindings of the goal itself rather
+than copies.  limit/2 stops the goal after the last solution it
+needs, so it also works on goals with infinitely many solutions.
+
+## Copying: variables and constraints
+
+findall/3 and aggregate_all/3,4 copy every solution, so variables in
+the solutions lose their identity.  bagof/3 and setof/3 copy as well,
+but bind the free variables of the goal back to the originals:
+
+```wrong
+?- findall(X, member(X, [A, B, A]), L).
+L = [_, _, _].
+```
+
+```
+?- bagof(X, member(X, [A, B, A]), L).
+L = [A, B, A].
+```
+
+Copying costs memory in proportion to the size of the solution, so
+collect only what you need.  A copy of a variable with constraints also copies
 all constraints it is connected to.  The copy is no longer connected
 to the original: binding the original does not affect it.
 

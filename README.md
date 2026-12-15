@@ -75,11 +75,14 @@ use more advanced ordering.
     findall/3 is fine.
   - To collect, count or check solutions, follow the table in
     usage/collecting-solutions.md.  In short: aggregate_all/3 to
-    count, sum or collect a set (not findall/3 followed by length/2
-    or sort/2); setof/3 and bagof/3 only if you want grouping or
-    failure when there are no solutions; `\+ \+ Goal` or once/1 to
-    test for a solution (not findall/3 and a test for `[]`); forall/2
-    rather than `\+ (Goal, \+ Test)`.
+    count or sum (not findall/3 followed by length/2); distinct/2,
+    or findall/3 and sort/2, for distinct solutions; limit/2,
+    order_by/2 and call_nth/2 from library(solution_sequences) for
+    the first, ordered or numbered solutions; setof/3 and bagof/3
+    only if you want grouping or failure when there are no
+    solutions; `\+ \+ Goal` or once/1 to test for a solution (not
+    findall/3 and a test for `[]`); forall/2 rather than
+    `\+ (Goal, \+ Test)`.
   - To test membership of a fixed set, define facts (`level(warning).`,
     `level(error).`) rather than `memberchk(X, [warning, error])`.  This
     is faster and names the set.

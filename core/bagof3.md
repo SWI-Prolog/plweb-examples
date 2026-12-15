@@ -1,5 +1,4 @@
 <!-- unapproved -->
-<!-- review: Make a link to group_by/4 and describe the relation -->
 # Time series per sensor with bagof/3
 
 bagof/3 groups solutions like setof/3, but keeps duplicates and the
@@ -42,3 +41,18 @@ Values = [].
 ```
 
 If you want the values sorted without duplicates, use setof/3.
+
+group_by/4 from library(solution_sequences) is bagof/3 the other way
+around: you name the variables to group by, and all other variables
+are ignored, so you need no `^`:
+
+```
+?- group_by(Sensor, V, reading(Sensor, _, V), Values).
+Sensor = s1,
+Values = [20.5, 20.5, 21.0] ;
+Sensor = s2,
+Values = [18.0, 18.5].
+```
+
+With bagof/3, the anonymous variable `_` in place of `T^` would be a
+free variable, and bagof/3 would make a group for each time.

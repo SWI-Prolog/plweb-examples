@@ -1,6 +1,4 @@
 <!-- unapproved -->
-<!-- review: Needs to deal with preserving variables.  This is a
-     notable difference to findall/3.  -->
 # Sorted lists per group with setof/3
 
 setof/3 returns one sorted list without duplicates for each binding
@@ -66,4 +64,19 @@ solutions, use findall/3 and sort/2.  This needs no `^`:
 ?- findall(S, enrolled(S, _, _), Ss), sort(Ss, Students).
 Ss = [bob, ann, ann, cyd, bob, ann],
 Students = [ann, bob, cyd].
+```
+
+## Variables in the solutions
+
+findall/3 copies each solution, so the variables in its result are
+new variables.  setof/3 and bagof/3 copy the solutions as well, but
+then unify the free variables of the goal with their copies.  The
+result therefore shares the variables of the goal.  setof/3 removes
+duplicates using `==/2`, so different variables stay different:
+
+```
+?- findall(X, member(X, [A, B, A]), L).
+L = [_, _, _].
+?- setof(X, member(X, [A, B, A]), L).
+L = [A, B].
 ```

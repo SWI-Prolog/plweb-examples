@@ -30,7 +30,7 @@ link_lines//1 adds a line for each outgoing link to a report:
 
 ```
 link_lines(Node) -->
-    call(findall(Line, link_line(Node, Line)).
+    call(findall(Line, link_line(Node, Line))).
 
 link_line(Node, Line) :-
     link(Node, To),
