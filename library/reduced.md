@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Skipping most duplicates in large data with reduced/3
 
 `reduced(Witness, Goal, Options)` is like distinct/2, but it limits
