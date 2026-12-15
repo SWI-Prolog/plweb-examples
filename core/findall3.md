@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Collecting matching facts with findall/3
 
 findall/3 is the right choice when you need *all* solutions of a goal
