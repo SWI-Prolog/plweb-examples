@@ -48,29 +48,9 @@ offset/2 still computes the solutions it skips.  Pages only make
 sense if the goal returns its solutions in a fixed order, which
 order_by/2 ensures.
 
-## Pages without starting over: findnsols/4
+## Pages without starting over
 
-page/3 runs the goal again for every page, and offset/2 computes all
-skipped solutions again.  findnsols/4 returns the solutions in
-chunks.  On backtracking it continues where it left off:
-
-```
-?- findnsols(2, T, newest_first(T), Page).
-Page = ["Strings", "Threads"] ;
-Page = ["Dicts", "Tabling"] ;
-Page = ["New year"].
-```
-
-If the pages are requested one at a time, for example by a web
-client, you cannot backtrack between requests.  Run findnsols/4 in
-an engine instead, keep the engine, for example in the HTTP session,
-and ask it for the next page using engine_next/2:
-
-```
-?- engine_create(P, findnsols(2, T, newest_first(T), P), _E),
-   engine_next(_E, Page1),
-   engine_next(_E, Page2),
-   engine_destroy(_E).
-Page1 = ["Strings", "Threads"],
-Page2 = ["Dicts", "Tabling"].
-```
+page/3 runs the goal again for every page, and offset/2 computes the
+skipped solutions again.  findnsols/4 returns one page after the
+other without starting over, also in an engine that serves one page
+per request.
