@@ -56,9 +56,13 @@ N = 4.
 ```
 
 distinct/2 remembers every value it has returned, so it needs memory
-for all distinct values.  It compares the values using variance
-(`=@=/2`), so two different variables count as the same value.
-setof/3 compares with `==/2` and keeps both:
+for all distinct values.  If there are too many, use reduced/3: it
+limits the size of its table, at the price of returning some
+duplicates.
+
+distinct/2 compares the values using variance (`=@=/2`), so two
+different variables count as the same value.  setof/3 compares with
+`==/2` and keeps both:
 
 ```wrong
 ?- distinct(X, member(X, [A, B, A])).

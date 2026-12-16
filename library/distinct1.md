@@ -33,4 +33,5 @@ Tos = [b, c, d, e].
 
 `distinct(Goal)` is the same as `distinct(Goal, Goal)`: the whole
 answer is the witness.  Use distinct/2 if only some of the variables
-must be unique.
+must be unique.  distinct/1 keeps all answers in memory; if there
+are too many, use reduced/1, which may return some duplicates.
