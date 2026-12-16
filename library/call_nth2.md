@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Numbering solutions with call_nth/2
 
 `call_nth(Goal, N)` is true when Goal succeeds for the N-th time.

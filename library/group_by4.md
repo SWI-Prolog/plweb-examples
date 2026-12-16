@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Totals per group with group_by/4
 
 `group_by(By, Template, Goal, Bag)` collects the instances of Template

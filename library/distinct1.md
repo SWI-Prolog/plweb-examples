@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Removing duplicate answers with distinct/1
 
 A rule may find the same answer in several ways.  `distinct(Goal)`

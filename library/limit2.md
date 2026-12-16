@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # The first matches in a file with limit/2
 
 limit/2 returns at most the given number of solutions of a goal and

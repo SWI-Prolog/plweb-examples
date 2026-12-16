@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Pages of results with offset/2 and limit/2
 
 offset/2 skips the first solutions of a goal.  Together with limit/2

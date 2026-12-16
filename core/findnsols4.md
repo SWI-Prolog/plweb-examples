@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Solutions in batches with findnsols/4
 
 findnsols/4 is findall/3 for at most N solutions.  On backtracking

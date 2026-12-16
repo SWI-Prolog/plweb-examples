@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Each value once with distinct/2
 
 `distinct(Witness, Goal)` returns the solutions of Goal, but skips a

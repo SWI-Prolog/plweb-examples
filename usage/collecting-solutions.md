@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Choosing between findall/3, setof/3, aggregate_all/3 and maplist/3
 
 Many tasks over lists and solutions can be written in several ways.
