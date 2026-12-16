@@ -44,6 +44,6 @@ R = (title="a = b").
 
 sub_atom/5 is the ISO standard equivalent for atoms.  For anything
 more complex than this, consider
-[DCGs](https://www.swi-prolog.org/pldoc/man?section=DCG): a grammar
+[DCGs](</pldoc/man?section=DCG>): a grammar
 describes the format more clearly than a sequence of sub_string/5
 calls.  See phrase/2 and library(dcg/basics).

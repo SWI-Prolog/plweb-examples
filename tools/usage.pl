@@ -66,7 +66,7 @@ pi_name_arity(Name//Arity, Name, dcg(Arity)).
 usage(PI, Uses, Options) :-
     pi_name_arity(PI, Name, Arity),
     corpus_file(Corpus, Options),
-    candidates(Corpus, Name, Files),
+    candidates(Corpus, Name, Arity, Files),
     option(defs(Defs), Options, false),
     setup_call_cleanup(
         asserta(quiet, Ref),
@@ -92,12 +92,18 @@ corpus_file(Corpus, _) :-
         halt(1)
     ).
 
-%!  candidates(+Corpus, +Name, -Files) is det.
+%!  candidates(+Corpus, +Name, +Arity, -Files) is det.
 %
-%   Files that contain Name followed by `(`, using grep.
+%   Files that contain Name followed by `(`, using grep.  If Arity is
+%   0, Name must not be followed by `(` or a character of an
+%   identifier.
 
-candidates(Corpus, Name, Files) :-
-    format(string(Regex), "(^|[^A-Za-z0-9_])~w\\(", [Name]),
+candidates(Corpus, Name, Arity, Files) :-
+    (   Arity == 0
+    ->  format(string(Regex), "(^|[^A-Za-z0-9_])~w([^A-Za-z0-9_(]|$)",
+               [Name])
+    ;   format(string(Regex), "(^|[^A-Za-z0-9_])~w\\(", [Name])
+    ),
     setup_call_cleanup(
         process_create(path(sh),
                        [ '-c', 'tr "\\n" "\\0" < "$1" | xargs -0 grep -l -E -- "$2" || true',
@@ -175,7 +181,9 @@ uses(Term, Name, Arity, Defs) :-
 %
 %   Term uses Name/Arity.  For a non-terminal, Arity is dcg(N): it is
 %   used with N arguments in a DCG body or as first argument of
-%   phrase/2,3, and with N+2 arguments elsewhere.
+%   phrase/2,3, and with N+2 arguments elsewhere.  If Arity is 0, Name
+%   must appear as a goal: in a clause body or directive, possibly
+%   inside control structures or meta-arguments of system predicates.
 
 use(Term, Name, dcg(N)) :-
     !,
@@ -187,11 +195,39 @@ use(Term, Name, dcg(N)) :-
     ;   N2 is N+2,
         use(Term, Name, N2)
     ).
+use(Term, Name, 0) :-
+    !,
+    clause_body(Term, Body),
+    body_goal(Body, Goal),
+    Goal == Name,
+    !.
 use(Term, Name, Arity) :-
     sub_term(Sub, Term),
     compound(Sub),
     compound_name_arity(Sub, Name, Arity),
     !.
+
+clause_body((_ :- Body), Body).
+clause_body((:- Body), Body).
+
+body_goal(Body, _) :-
+    var(Body),
+    !,
+    fail.
+body_goal(_:Body, Goal) :-
+    !,
+    body_goal(Body, Goal).
+body_goal(Body, Body).
+body_goal(Body, Goal) :-
+    compound(Body),
+    predicate_property(system:Body, meta_predicate(Spec)),
+    arg(I, Spec, M),
+    meta_goal_arg(M),
+    arg(I, Body, Arg),
+    body_goal(Arg, Goal).
+
+meta_goal_arg(M) :- integer(M), !.
+meta_goal_arg(^).
 
 dcg_context((_ --> Body), Body).
 dcg_context(Term, Body) :-
@@ -215,8 +251,12 @@ defines(Head, Name, Arity) :-
 % term expansion.  Do not unify it with Module:Head.
 head(QHead, Name, Arity) :-
     strip_module(QHead, _, Head),
-    compound(Head),
-    compound_name_arity(Head, Name, Arity).
+    (   compound(Head)
+    ->  compound_name_arity(Head, Name, Arity)
+    ;   atom(Head),
+        Name = Head,
+        Arity = 0
+    ).
 
 
                  /*******************************

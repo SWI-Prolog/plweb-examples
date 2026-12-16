@@ -102,8 +102,10 @@ use more advanced ordering.
     standard order of terms such as max_member/2.  SWI-Prolog orders
     mixed integers and floats differently than ISO.
   - In the text, write operator predicates in backquotes, e.g.
-    `` `@=</2` ``, to get a link.  Links to other pages must be absolute
-    URLs.
+    `` `@=</2` ``, to get a link.  Link to other pages of the
+    SWI-Prolog website with a site-relative URL in angle brackets, e.g.,
+    `[incremental tabling](</pldoc/man?section=tabling-incremental>)`.
+    Links to other sites are absolute URLs.
 
 ## Checking examples
 
