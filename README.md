@@ -83,6 +83,8 @@ use more advanced ordering.
     solutions; `\+ \+ Goal` or once/1 to test for a solution (not
     findall/3 and a test for `[]`); forall/2 rather than
     `\+ (Goal, \+ Test)`.
+  - Name a relation after its arguments, in their order:
+    `aged_names(Age, Names)`, not `names_aged(Age, Names)`.
   - To test membership of a fixed set, define facts (`level(warning).`,
     `level(error).`) rather than `memberchk(X, [warning, error])`.  This
     is faster and names the set.

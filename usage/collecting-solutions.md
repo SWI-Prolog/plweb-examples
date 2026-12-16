@@ -93,15 +93,29 @@ false.
 
 If you need a list, setof/3 seems the obvious choice.  But setof/3
 groups the solutions by the variables of the goal that do not appear
-in the template, and it fails if there are no solutions.  If that is
-not what you want, collect the solutions with findall/3 and remove
-duplicates with sort/2:
+in the template and are not existentially quantified using
+`Var^Goal`.  It fails if there are no solutions.  If that is not what you want, collect
+the solutions with findall/3 and remove duplicates with sort/2:
 
 ```
-names_aged(Age, Names) :-
+aged_names(Age, Names) :-
     findall(Name, age(Name, Age), Names0),
     sort(Names0, Names).
 ```
+
+aged_names/2 returns the names of all people if `Age` is unbound,
+and an empty list for an age nobody has:
+
+```
+?- aged_names(_, Names).
+Names = [ann, bob, cyd].
+?- aged_names(99, Names).
+Names = [].
+```
+
+With `Age` unbound, setof/3 instead _groups_ the names by age.
+Using `Age^`, it returns all names, but it still fails if there are
+no solutions:
 
 ```
 ?- setof(Name, age(Name, Age), Names).
@@ -109,10 +123,10 @@ Age = 25,
 Names = [bob] ;
 Age = 31,
 Names = [ann, cyd].
-?- names_aged(_, Names).
+?- setof(Name, Age^age(Name, Age), Names).
 Names = [ann, bob, cyd].
-?- names_aged(99, Names).
-Names = [].
+?- setof(Name, age(Name, 99), Names).
+false.
 ```
 
 ## Ordering: order_by/2 for solutions, sort/4 for lists
