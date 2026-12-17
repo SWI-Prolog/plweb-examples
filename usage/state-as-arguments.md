@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Passing state as arguments
 
 The first choice for data that changes during a computation is to

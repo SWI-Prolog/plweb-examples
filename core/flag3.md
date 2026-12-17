@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # A counter shared by all threads with flag/3
 
 flag/3 reads and updates a global, named counter in one atomic step.
