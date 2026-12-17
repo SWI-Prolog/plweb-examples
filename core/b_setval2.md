@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Context for deeply nested calls with b_setval/2
 
 Sometimes code deep in the call tree needs a value that its callers
