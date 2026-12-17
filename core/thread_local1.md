@@ -61,6 +61,8 @@ true.
 ```
 
 thread_local/1 is a good choice for large scratch data that needs fast
-lookup, as visited/1 has here.  For small data, an argument such as a
-list or an assoc is simpler: see
-[state as arguments](</examples/usage/state-as-arguments>).
+lookup, as visited/1 has here.  Nested calls of reachable/2 in the
+same thread would still share visited/1.  A trie created by each call
+avoids that: see [a set of seen terms](</examples/core/trie_insert2>).
+For small data, an argument such as a list or an assoc is simpler:
+see [state as arguments](</examples/usage/state-as-arguments>).

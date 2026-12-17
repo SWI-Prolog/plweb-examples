@@ -11,6 +11,7 @@ task:
 | State of a computation                      | arguments: [state as arguments](</examples/usage/state-as-arguments>) |
 | Context for deeply nested calls or hooks    | b_setval/2               |
 | A value of one call that survives backtracking | nb_setarg/3 on a local term |
+| A set or map of terms of one call that survives backtracking | trie_new/1, trie_insert/2,3 |
 | A value of a thread that survives backtracking | nb_setval/2           |
 | A counter shared by all threads             | flag/3                   |
 | A setting, typed and inherited by threads   | create_prolog_flag/3     |
@@ -29,6 +30,7 @@ The places differ as follows:
 | b_setval/2          | yes                    | the thread        | no     |
 | setarg/3            | yes                    | holders of the term | no   |
 | nb_setarg/3         | no                     | holders of the term | yes  |
+| Trie                | no                     | holders of the handle | yes |
 | nb_setval/2         | no                     | the thread        | yes    |
 | flag/3              | no                     | all threads       | holds only atomic values |
 | Prolog flag         | no                     | the thread and threads it creates later | yes |
@@ -66,6 +68,16 @@ P = point(_).
 X = 1,
 P = point(1).
 ```
+
+## Data of one call: a local term or a trie
+
+If a value must survive backtracking but belongs to a single call,
+keep it in a term created by that call: a term updated with
+nb_setarg/3 or a trie created with trie_new/1.  Unlike a global
+variable or a dynamic predicate, this is reentrant and thread-safe
+without further work.  See
+[best solution so far](</examples/core/nb_setarg3>) and
+[a set of seen terms](</examples/core/trie_insert2>).
 
 ## Global variables and flags belong to a thread
 
