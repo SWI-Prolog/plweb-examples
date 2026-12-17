@@ -12,8 +12,10 @@ task:
 | Context for deeply nested calls or hooks    | b_setval/2               |
 | A value of one call that survives backtracking | nb_setarg/3 on a local term |
 | A set or map of terms of one call that survives backtracking | trie_new/1, trie_insert/2,3 |
+| The position in a generator, to resume later | an engine: engine_next/2 |
 | A value of a thread that survives backtracking | nb_setval/2           |
 | A counter shared by all threads             | flag/3                   |
+| State shared by threads, updated by requests | an engine: engine_post/3 |
 | A setting, typed and inherited by threads   | create_prolog_flag/3     |
 | A documented setting, saved in a file       | library(settings)        |
 | Facts shared by all threads                 | dynamic/1                |
@@ -31,6 +33,7 @@ The places differ as follows:
 | setarg/3            | yes                    | holders of the term | no   |
 | nb_setarg/3         | no                     | holders of the term | yes  |
 | Trie                | no                     | holders of the handle | yes |
+| Engine              | no                     | holders of the handle | yes |
 | nb_setval/2         | no                     | the thread        | yes    |
 | flag/3              | no                     | all threads       | holds only atomic values |
 | Prolog flag         | no                     | the thread and threads it creates later | yes |
@@ -78,6 +81,16 @@ variable or a dynamic predicate, this is reentrant and thread-safe
 without further work.  See
 [best solution so far](</examples/core/nb_setarg3>) and
 [a set of seen terms](</examples/core/trie_insert2>).
+
+## State inside an engine
+
+An engine runs a goal on its own stacks.  Its state lives in the
+variables of that goal, which loops over requests (engine_post/3) or
+yields solutions one at a time (engine_next/2).  The caller's
+backtracking does not affect it, and threads that use the engine are
+served one at a time.  See
+[an object with state](</examples/core/engine_post3>) and
+[comparing two generators](</examples/core/engine_next2>).
 
 ## Global variables and flags belong to a thread
 
