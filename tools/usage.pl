@@ -25,6 +25,9 @@ Usage:
     swipl tools/usage.pl [--max=N] [--lines=N] [--defs] Name/Arity
     swipl tools/usage.pl [--max=N] [--lines=N] [--defs] Name//Arity
 
+Name may be an operator that is not defined in the tools, e.g.,
+`'#<==>/2'` (quoted for the shell).
+
 Candidate files are found with grep in the corpus (see corpus.sh).
 Each candidate is read with prolog_read_source_term/4, which handles
 the operators and module of the file.  A *use* is a compound term
@@ -40,7 +43,7 @@ projects as possible.
 
 main(Argv) :-
     argv_options(Argv, [Spec], Options),
-    term_string(PI, Spec),
+    spec_pi(Spec, PI),
     usage(PI, Uses, Options),
     report(PI, Uses, Options).
 
@@ -54,6 +57,28 @@ opt_help(lines,  "Show at most this many lines of a clause (default 12)").
 opt_help(defs,   "Also count clauses that define Name/Arity").
 opt_help(corpus, "File listing the corpus (default from corpus.sh)").
 opt_help(help(usage), " [option ...] Name/Arity or Name//Arity").
+
+%!  spec_pi(+Spec, -PI) is det.
+%
+%   Parse the command line argument.  If it is not a valid term, e.g.,
+%   because Name is an operator defined by a library (`#=/2`), split
+%   it at the last `/`.
+
+spec_pi(Spec, PI) :-
+    catch(term_string(PI, Spec), error(syntax_error(_),_), fail),
+    pi_name_arity(PI, _, _),
+    !.
+spec_pi(Spec, Name/Arity) :-
+    sub_atom(Spec, Before, _, After, /),
+    sub_atom(Spec, _, After, 0, ArityText),
+    atom_number(ArityText, Arity),
+    integer(Arity),
+    Before > 0,
+    !,
+    sub_atom(Spec, 0, Before, _, Name).
+spec_pi(Spec, _) :-
+    format(user_error, "Not a predicate indicator: ~w~n", [Spec]),
+    halt(1).
 
 pi_name_arity(Name/Arity, Name, Arity).
 pi_name_arity(Name//Arity, Name, dcg(Arity)).
@@ -96,10 +121,17 @@ corpus_file(Corpus, _) :-
 %
 %   Files that contain Name followed by `(`, using grep.  If Arity is
 %   0, Name must not be followed by `(` or a character of an
-%   identifier.
+%   identifier.  If Name consists of symbol characters, it is
+%   typically used as an operator: the file must contain Name, not
+%   surrounded by other symbol characters.
 
 candidates(Corpus, Name, Arity, Files) :-
-    (   Arity == 0
+    (   symbol_name(Name)
+    ->  ere_escape(Name, Esc),
+        Symbol = "-#$&*+./:<=>?@^~\\\\",
+        format(string(Regex), "(^|[^~w])~w([^~w]|$)",
+               [Symbol, Esc, Symbol])
+    ;   Arity == 0
     ->  format(string(Regex), "(^|[^A-Za-z0-9_])~w([^A-Za-z0-9_(]|$)",
                [Name])
     ;   format(string(Regex), "(^|[^A-Za-z0-9_])~w\\(", [Name])
@@ -111,6 +143,25 @@ candidates(Corpus, Name, Arity, Files) :-
                        [ stdout(pipe(Out)), stderr(null) ]),
         read_lines(Out, Files),
         close(Out)).
+
+symbol_name(Name) :-
+    atom_codes(Name, Codes),
+    Codes \== [],
+    forall(member(C, Codes), code_type(C, prolog_symbol)).
+
+%   Escape the characters that are special in a POSIX extended
+%   regular expression.
+
+ere_escape(Name, Esc) :-
+    atom_chars(Name, Chars),
+    foldl(ere_escape_char, Chars, Parts, []),
+    atomic_list_concat(Parts, Esc).
+
+ere_escape_char(C) -->
+    (   { sub_atom('.[](){}*+?|^$\\', _, 1, _, C) }
+    ->  ['\\', C]
+    ;   [C]
+    ).
 
 read_lines(In, Lines) :-
     read_line_to_string(In, Line),

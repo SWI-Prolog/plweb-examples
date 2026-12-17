@@ -117,18 +117,28 @@ spec_files(File, [File|Tail], Tail).
 %!  module_export(+File, -PI, -Library) is nondet.
 %
 %   PI is exported from the module File.  The module header is the
-%   first term of the file.  PI is Name/Arity or Name//Arity.
+%   first term of the file, possibly after an encoding directive.  PI is Name/Arity or Name//Arity.
 
 module_export(File, PI, Lib) :-
     catch(setup_call_cleanup(
               open(File, read, In),
-              read_term(In, (:- module(_, Exports)), [syntax_errors(quiet)]),
+              module_header(In, Exports),
               close(In)),
           _, fail),
     is_list(Exports),
     library_spec(File, Lib),
     member(Export, Exports),
     export_pi(Export, PI).
+
+%   The module header may be preceded by :- encoding(Enc).
+
+module_header(In, Exports) :-
+    read_term(In, Term, [syntax_errors(quiet)]),
+    (   Term = (:- module(_, Exports))
+    ->  true
+    ;   Term = (:- encoding(_))
+    ->  module_header(In, Exports)
+    ).
 
 export_pi(Name/Arity, Name/Arity) :- atom(Name), integer(Arity).
 export_pi(Name//Arity, Name//Arity) :- atom(Name), integer(Arity).
