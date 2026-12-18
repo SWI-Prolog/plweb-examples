@@ -16,6 +16,7 @@
 :- use_module(library(filesex)).
 :- use_module(library(option)).
 :- use_module(library(dcg/basics), [eos//0]).
+:- use_module(library(pcre), [re_replace/4]).
 :- use_module(example_md).
 
 
@@ -44,6 +45,8 @@ terminal, using the default settings.
     prints.  `;` is sent while the toplevel asks for more answers.
   - Answers are compared after normalising white space.  The context
     lines of an error (`ERROR: In:`, `ERROR:   [N] ...`) are ignored.
+  - Variables printed as `_` followed by digits, such as `_123`, are
+    equal: the number differs between runs.
   - A query whose last line ends in `% unchecked` is run, but its
     answer is not compared (time, thread ids, external files, ...).
 
@@ -468,7 +471,8 @@ osc --> [].
 normalise(Lines, Text) :-
     exclude(error_context, Lines, Keep),
     atomic_list_concat(Keep, ' ', Text0),
-    normalize_space(string(Text), Text0).
+    normalize_space(string(Text1), Text0),
+    re_replace("(?<![\\w])_[0-9]+"/g, "_", Text1, Text).
 
 error_context(Line) :-
     string_concat("ERROR:", Rest0, Line),

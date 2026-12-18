@@ -33,10 +33,10 @@ clauses, the first would fail silently and the second would make
 eval/3 generate expressions forever:
 
 ```
-?- catch(eval(x-y, #{x:2, y:3}, _), error(E, _), true).
-E = existence_error(matching_rule, eval(x-y, #{x:2, y:3}, _)).
-?- catch(eval(_, #{x:2}, _), error(E, _), true).
-E = existence_error(matching_rule, eval(_, #{x:2}, _)).
+?- eval(x-y, #{x:2, y:3}, Value).
+ERROR: No rule matches eval(x-y,#{x:2,y:3},_3008)
+?- eval(_, #{x:2}, Value).
+ERROR: No rule matches eval(_6612,#{x:2},_6616)
 ```
 
 Unify output arguments in the body, after `=>`.  An output in the

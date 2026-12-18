@@ -55,14 +55,13 @@ nonterminal that has no rule for it.  With `-->` rules, write_ini/1
 would just fail:
 
 ```
-?- catch(write_ini([server-[port=[80, 8080]]]),
-         error(E, _), true).
-E = existence_error(matching_rule, value([80, 8080], _, _)).
-?- catch(write_ini([server-[port]]), error(E, _), true).
-E = existence_error(matching_rule, settings([port], _, _)).
+?- write_ini([server-[port=[80, 8080]]]).
+ERROR: No rule matches value([80,8080],_23742,_23744)
+?- write_ini([server-[port]]).
+ERROR: No rule matches settings([port],_24614,_24616)
 ```
 
-The two extra arguments in the error are the difference list of the
-DCG translation.  For parsing, `==>` is of little use: the arguments
+The two extra arguments in the message are the difference list of
+the DCG translation.  For parsing, `==>` is of little use: the arguments
 of a parser are output, and the input list must be unified with the
 grammar.  See also [`=>/2` rules](</examples/core/ssu>).

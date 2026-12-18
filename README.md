@@ -131,7 +131,8 @@ The rules:
     The lines that follow, up to the next query, are the expected
     answer, including output printed by the query.  White space is
     normalised and the context lines of errors (`ERROR: In:`,
-    `ERROR:   [10] ...`) are ignored.
+    `ERROR:   [10] ...`) are ignored.  Variables printed as `_`
+    followed by digits, such as `_123`, match any such variable.
   - A ```` ```wrong ```` block is treated as a normal block: its
     program is loaded and its queries are checked.
   - A ```` ```text ```` block is shown, but not run.  If the last line
