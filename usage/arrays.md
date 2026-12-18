@@ -37,9 +37,36 @@ ways to update a compound.
 
 ## Lists are not arrays
 
-nth1/3 walks the list to the element, so a loop that reads every
-element by index takes time quadratic in the length of the list.
-Walk the list itself with maplist/2.. or foldl/4, or convert it once:
+Called with an index, nth1/3 walks the list from its head to that
+position, so reading element I takes time proportional to I.  A loop
+that computes an index and then looks up the element, as one would do
+with an array, therefore takes time quadratic in the length of the
+list.  time/1 does not show this in the inferences, as the walk is a
+single inference, but it does in the CPU time:
+
+```wrong
+?- numlist(1, 50_000, _L),
+   time(forall(between(1, 50_000, I),
+               nth1(I, _L, _))).  % unchecked
+% 199,999 inferences, 1.719 CPU in 1.723 seconds (100% CPU, 116343 Lips)
+true.
+```
+
+Called with an unbound index, nth1/3 enumerates the elements with
+their index on backtracking.  Each solution continues from the
+previous one, so visiting all elements takes linear time:
+
+```
+?- numlist(1, 50_000, _L),
+   time(forall(nth1(_, _L, _), true)).  % unchecked
+% 100,001 inferences, 0.002 CPU in 0.002 seconds (99% CPU, 49138850 Lips)
+true.
+```
+
+To process every element, walk the list itself, with maplist/2..
+or foldl/4, or enumerate it as above.  If you need random access, such
+as a binary search or a lookup with a computed index, convert the list
+once to a compound and use arg/3:
 
 ```
 ?- compound_name_arguments(Array, a, [x, y, z]),
