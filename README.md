@@ -116,6 +116,10 @@ are exactly what a user sees.  It requires xpce; without a display, set
 
     swipl tools/check_examples.pl [--verbose] file.md ...
 
+`make check-examples` checks all examples and sets
+`SDL_VIDEODRIVER` if there is no display.  Use `FILES="..."` to
+check selected files and `VERBOSE=1` to also report passing queries.
+
 The rules:
 
   - A code block with no language or with `prolog` that holds a line
