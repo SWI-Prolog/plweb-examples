@@ -96,7 +96,7 @@ between finding and using the library or giving up.  Roughly in order.
         option/2,3 with defaults, select_option/3,4,
         merge_options/3.  _Why:_ how to write a robust predicate
         with options, the style of the libraries themselves.
-  - [ ] library(janus) (388): py_call/2,3 with modules, objects and
+  - [x] library(janus) (388): py_call/2,3 with modules, objects and
         keyword arguments, iterating with py_iter/2, data conversion.
         _Why:_ access to the Python ecosystem draws many new users.
   - [ ] library(semweb/rdf11) (1053): rdf_assert/3,4, rdf/3,4,
