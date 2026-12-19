@@ -46,13 +46,13 @@ between finding and using the library or giving up.  Roughly in order.
         file, change it, write it back.  _Why:_ JSON is the first
         format most applications meet, and the choice between dicts
         and the classic term representation confuses newcomers.
-  - [ ] library(http/http_open) (105): GET with headers and status,
+  - [x] library(http/http_open) (105): GET with headers and status,
         POST of JSON or a form, `status_code(Code)`, following
         redirects, reading JSON with library(http/http_json).  Can be
         checked against a server started in the same session.
         _Why:_ calling a web API is a common need, and http_open/3
         has many options spread over several libraries.
-  - [ ] A JSON web service: library(http/http_dispatch) (552),
+  - [x] A JSON web service: library(http/http_dispatch) (552),
         library(http/http_parameters) (237) and
         library(http/http_json) (265): http_handler/3 with `prefix`
         and `method`, http_parameters/2,3 with types and defaults,
