@@ -105,7 +105,7 @@ between finding and using the library or giving up.  Roughly in order.
         rdf11, not the older library(semweb/rdf_db) it replaces.
         _Why:_ one of SWI-Prolog's strengths, and the old and new API
         are easily confused.
-  - [ ] Hashes and identifiers: library(crypto) (95), library(sha)
+  - [x] Hashes and identifiers: library(crypto) (95), library(sha)
         (39), library(uuid) (76), library(base64) (94):
         crypto_data_hash/3 (SHA-256, HMAC), hashing a file, random
         bytes, uuid/1,2, base64/2 and base64url/2.  _Why:_ small
