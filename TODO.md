@@ -40,7 +40,7 @@ with `% unchecked`.
 Tasks many applications need, where an example makes the difference
 between finding and using the library or giving up.  Roughly in order.
 
-  - [ ] library(json) (288): json_read_dict/2,3, atom_json_dict/3,
+  - [x] library(json) (288): json_read_dict/2,3, atom_json_dict/3,
         json_write_dict/2,3, the `value_string_as` and `tag` options,
         converting between JSON and Prolog terms.  Task: read a JSON
         file, change it, write it back.  _Why:_ JSON is the first
