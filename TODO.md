@@ -70,7 +70,7 @@ between finding and using the library or giving up.  Roughly in order.
         environment.  Task: run a command and read its output.
         _Why:_ commonly needed, and easy to get wrong (pipes that are
         never closed, deadlocks on large output).
-  - [ ] library(readutil) (556) and library(filesex) (490): reading a
+  - [x] library(readutil) (556) and library(filesex) (490): reading a
         file line by line with read_line_to_string/2, reading a whole
         file, read_file_to_terms/3, directory_file_path/3,
         make_directory_path/1, directory_member/3 (recursive walks
