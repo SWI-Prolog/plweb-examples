@@ -77,7 +77,7 @@ between finding and using the library or giving up.  Roughly in order.
         with a file type filter), copy_file/2, relative_file_name/3.
         _Why:_ basic tasks people search for in words, not by
         library name.
-  - [ ] library(pcre) (90): re_match/2, re_matchsub/3,4 with named
+  - [x] library(pcre) (90): re_match/2, re_matchsub/3,4 with named
         groups, re_replace/4, re_split/3, re_foldl/6, compile options.
         _Why:_ people coming from other languages look for regular
         expressions first.
