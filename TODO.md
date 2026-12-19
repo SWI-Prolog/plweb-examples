@@ -99,7 +99,7 @@ between finding and using the library or giving up.  Roughly in order.
   - [x] library(janus) (388): py_call/2,3 with modules, objects and
         keyword arguments, iterating with py_iter/2, data conversion.
         _Why:_ access to the Python ecosystem draws many new users.
-  - [ ] library(semweb/rdf11) (1053): rdf_assert/3,4, rdf/3,4,
+  - [x] library(semweb/rdf11) (1053): rdf_assert/3,4, rdf/3,4,
         rdf_has/3, literals with types and languages (`^^`, `@`),
         prefixes, graphs.  Task: load Turtle and query it.  Use
         rdf11, not the older library(semweb/rdf_db) it replaces.
