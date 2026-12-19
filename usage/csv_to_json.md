@@ -52,25 +52,25 @@ This is how we can use it to convert `weather.csv` to JSON:
 $ swipl csv_to_json.pl weather.csv
 [
   {
-    "city":"San Francisco",
-    "date":"1994-11-27",
-    "prcp":0.25,
-    "temp_hi":50,
-    "temp_lo":46
+    "city": "San Francisco",
+    "date": "1994-11-27",
+    "prcp": 0.25,
+    "temp_hi": 50,
+    "temp_lo": 46
   },
   {
-    "city":"San Francisco",
-    "date":"1994-11-29",
-    "prcp":0,
-    "temp_hi":57,
-    "temp_lo":43
+    "city": "San Francisco",
+    "date": "1994-11-29",
+    "prcp": 0,
+    "temp_hi": 57,
+    "temp_lo": 43
   },
   {
-    "city":"Hayward",
-    "date":"1994-11-29",
-    "prcp":null,
-    "temp_hi":54,
-    "temp_lo":37
+    "city": "Hayward",
+    "date": "1994-11-29",
+    "prcp": null,
+    "temp_hi": 54,
+    "temp_lo": 37
   }
 ]
 ~~~
