@@ -91,7 +91,7 @@ between finding and using the library or giving up.  Roughly in order.
   - [x] library(main) (268): scripts with argv_options/3, typed
         options and argv_usage/1.  _Why:_ every script needs it and
         the typed options are little known.
-  - [ ] library(error) (2394) and library(option) (1835): must_be/2
+  - [x] library(error) (2394) and library(option) (1835): must_be/2
         types, raising the standard errors from your own predicates,
         option/2,3 with defaults, select_option/3,4,
         merge_options/3.  _Why:_ how to write a robust predicate
