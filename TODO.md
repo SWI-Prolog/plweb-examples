@@ -85,7 +85,7 @@ between finding and using the library or giving up.  Roughly in order.
         csv_write_stream/3), csv_read_file_row/3 for large files and
         the options (separator, `functor`, `match_arity`, `convert`).
         _Why:_ the format of most data sets.
-  - [ ] library(plunit) (4200): test units, options (`true(X == Y)`,
+  - [x] library(plunit) (4200): test units, options (`true(X == Y)`,
         `throws`, `fail`, `forall`), setup and cleanup, running tests.
         _Why:_ by far the most used library without examples.
   - [ ] library(main) (268): scripts with argv_options/3, typed
