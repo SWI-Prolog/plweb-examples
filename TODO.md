@@ -112,7 +112,7 @@ between finding and using the library or giving up.  Roughly in order.
         tasks that are hard to find in the crypto documentation.
   - [x] library(time) (311): call_with_time_limit/2,3, alarm/3,4.
         _Why:_ simple and often needed, but few know it exists.
-  - [ ] library(strings) (974): interpolate_string/4, dedent_lines/3,
+  - [x] library(strings) (974): interpolate_string/4, dedent_lines/3,
         indent_lines/3 and the string quasi quotation.  _Why:_
         recent and little known.
 
