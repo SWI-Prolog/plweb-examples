@@ -65,7 +65,7 @@ between finding and using the library or giving up.  Roughly in order.
         elements, attributes, text, positions and conditions.  Task:
         scrape a table from an HTML page.  _Why:_ the xpath/3 syntax
         is hard to guess from its documentation.
-  - [ ] library(process) (349): process_create/3 capturing output and
+  - [x] library(process) (349): process_create/3 capturing output and
         exit status, feeding input, process_wait/2, process_kill/1,
         environment.  Task: run a command and read its output.
         _Why:_ commonly needed, and easy to get wrong (pipes that are
