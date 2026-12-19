@@ -44,6 +44,8 @@ use more advanced ordering.
   4. called in some code block
   5. reference in the running text.
 
+[TODO.md](TODO.md) lists libraries for which examples are wanted.
+
 ## Style guide
 
   - Keep examples short
