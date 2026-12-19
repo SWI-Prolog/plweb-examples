@@ -81,7 +81,7 @@ between finding and using the library or giving up.  Roughly in order.
         groups, re_replace/4, re_split/3, re_foldl/6, compile options.
         _Why:_ people coming from other languages look for regular
         expressions first.
-  - [ ] library(csv) (120): the write side (csv_write_file/3,
+  - [x] library(csv) (120): the write side (csv_write_file/3,
         csv_write_stream/3), csv_read_file_row/3 for large files and
         the options (separator, `functor`, `match_arity`, `convert`).
         _Why:_ the format of most data sets.
