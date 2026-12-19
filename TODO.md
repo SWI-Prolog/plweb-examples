@@ -88,7 +88,7 @@ between finding and using the library or giving up.  Roughly in order.
   - [x] library(plunit) (4200): test units, options (`true(X == Y)`,
         `throws`, `fail`, `forall`), setup and cleanup, running tests.
         _Why:_ by far the most used library without examples.
-  - [ ] library(main) (268): scripts with argv_options/3, typed
+  - [x] library(main) (268): scripts with argv_options/3, typed
         options and argv_usage/1.  _Why:_ every script needs it and
         the typed options are little known.
   - [ ] library(error) (2394) and library(option) (1835): must_be/2
