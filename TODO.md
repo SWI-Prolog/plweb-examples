@@ -59,7 +59,7 @@ between finding and using the library or giving up.  Roughly in order.
         http_read_json_dict/2, reply_json_dict/1,2, error replies.
         _Why:_ Prolog as a service is a key use case, and no single
         library documents how the pieces fit together.
-  - [ ] library(sgml) (314) with library(xpath) (40): load_html/3 and
+  - [x] library(sgml) (314) with library(xpath) (40): load_html/3 and
         load_xml/3 from a file, string or stream, the `space` and
         `dialect` options, and extracting data with xpath/3:
         elements, attributes, text, positions and conditions.  Task:
