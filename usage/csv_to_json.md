@@ -5,19 +5,19 @@ and use the column names in the first row to emit JSON.
 
 For this example, we use the file `weather.csv`:
 
-~~~
+```text
 city,temp_lo,temp_hi,prcp,date
 San Francisco,46,50,0.25,1994-11-27
 San Francisco,43,57,0,1994-11-29
 Hayward,37,54,,1994-11-29
-~~~
+```
 
 The script `csv_to_json.pl` reads the CSV from standard input or from
 the file provided as the first argument of the script. It converts
 the contents to a list of dicts, then writes this as JSON to standard
 output:
 
-~~~
+```
 :- initialization(main, main).
 
 :- use_module(library(csv)).
@@ -37,7 +37,7 @@ row_dict(Names, Row, Dict) :-
     Row =.. [row|Fields],
     pairs_keys_values(Data, Names, Fields),
     dict_create(Dict, #, Data).
-~~~
+```
 
  __Note__: versions before 9.3.33 must use library(http/json) instead of
 library(json).
@@ -48,7 +48,7 @@ empty "prcp" field in the last row to a missing value represented as
 
 This is how we can use it to convert `weather.csv` to JSON:
 
-~~~
+```console
 $ swipl csv_to_json.pl weather.csv
 [
   {
@@ -73,4 +73,4 @@ $ swipl csv_to_json.pl weather.csv
     "temp_lo": 37
   }
 ]
-~~~
+```
