@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Base64 encoding of text
 
 Base64 represents bytes using 64 safe characters, e.g., to embed

@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Command line options for a script
 
 argv_options/3 splits the command line arguments into positional
@@ -74,6 +73,6 @@ To make a script, add the directive below to the file.  It calls
 main/0 from library(main), which calls main/1 with the command
 line arguments and halts when main/1 is done:
 
-```text
+```prolog
 :- initialization(main, main).
 ```

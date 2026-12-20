@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Limiting the time a goal may take
 
 call_with_time_limit/2 runs a goal and raises the exception
@@ -48,3 +47,5 @@ If time limits are nested, use call_with_time_limit/3.  It raises
          true).
 Context = sleeping.
 ```
+
+@see call_with_inference_limit/2 and call_with_depth_limit/2.

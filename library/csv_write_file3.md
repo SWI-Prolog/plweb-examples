@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Writing a CSV file
 
 csv_write_file/3 writes a list of row terms.  Fields that contain

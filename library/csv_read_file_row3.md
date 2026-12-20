@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Processing a large CSV file row by row
 
 csv_read_file/3 reads the whole file into a list.  For large files,

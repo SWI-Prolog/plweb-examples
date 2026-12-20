@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Writing unit tests
 
 Tests are grouped in a unit between begin_tests/1 and end_tests/1.
@@ -14,7 +13,9 @@ its own result:
     Generator.
 
 assertion/1 checks a condition inside a body and reports the goal
-if it does not hold.
+if it does not hold.  Checking the result using the second argument
+of `test/2` results in cleaner failure messages and is thus preferred.
+Use `assertion/1` for testing intermediate results.
 
 ```prolog
 :- use_module(library(plunit)).

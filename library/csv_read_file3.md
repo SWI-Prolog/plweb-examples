@@ -1,4 +1,3 @@
-<!-- unapproved -->
 # Reading CSV files that are not comma separated
 
 Spreadsheets in many countries export CSV with a semicolon as
